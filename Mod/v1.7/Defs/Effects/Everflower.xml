@@ -490,6 +490,33 @@
     </children>
   </EffecterDef>
 
+  <!-- 진혼 파동 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>VV_Fleck_RequiemWave</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawOffscreen>true</drawOffscreen>
+    <fadeInTime>0</fadeInTime>
+    <solidTime>3.6</solidTime>
+    <fadeOutTime>0.05</fadeOutTime>
+    <graphicData>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <texPath>VFX/VV_TileableFbmNoise</texPath>
+      <shaderType>VV_ShockWave</shaderType>
+      <renderInstanced>false</renderInstanced>
+      <drawSize>(100, 100)</drawSize>
+      <shaderParameters>
+        <_Duration>3.6</_Duration>
+        <_Width>0.005</_Width>
+        <_Distortion>0.0035</_Distortion>
+        <_Brightness>1.45</_Brightness>
+        <_ArcIntensity>0.25</_ArcIntensity>
+        <_CoreColor>(1.0, 0.98, 0.90, 1)</_CoreColor>
+        <_GlowColor>(0.96, 0.88, 0.68, 1)</_GlowColor>
+        <_FringeColor>(0.78, 0.88, 1.0, 1)</_FringeColor>
+      </shaderParameters>
+    </graphicData>
+  </FleckDef>
+
   <!-- 진혼 의식 완료 효과 -->
   <EffecterDef>
     <defName>VV_Effecter_RequiemComplete</defName>
@@ -505,14 +532,6 @@
         <burstCount>1</burstCount>
         <spawnLocType>OnSource</spawnLocType>
         <scale>1.6</scale>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>VV_Fleck_ResonanceWaveRingSlow</fleckDef>
-        <spawnLocType>OnSource</spawnLocType>
-        <burstCount>1</burstCount>
-        <absoluteAngle>true</absoluteAngle>
-        <rotation>0~360</rotation>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>

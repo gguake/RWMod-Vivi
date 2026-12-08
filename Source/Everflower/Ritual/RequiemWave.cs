@@ -7,11 +7,10 @@ namespace VVRace
 {
     public class RequiemWave : Thing
     {
-        public const int SpreadTicks = 240;
-        public const float MinSpeed = 0.6f;
+        public const float WaveDurationSecs = 3.6f;
 
-        private const int FleckSamplesPerTick = 20;
-        private const int MaxFlecksPerTick = 5;
+        private const int FleckSamplesPerTick = 30;
+        private const int MaxFlecksPerTick = 6;
 
         private static readonly Color[] WispColors =
         {
@@ -25,7 +24,8 @@ namespace VVRace
         private Vector3 _center;
         private float _radius;
         private float _maxRadius;
-        private float _speed;
+        private float _waveHalfSize;
+        private int _elapsedTicks;
         private int _dissolvedCount;
 
         public void Init(Vector3 center)
@@ -44,18 +44,13 @@ namespace VVRace
             }
 
             _maxRadius = EndingVfxUtility.MaxDistanceToMapCorner(map, _center) + 1f;
-            _speed = Mathf.Max(MinSpeed, _maxRadius / SpreadTicks);
+            _waveHalfSize = EndingVfxUtility.ShockWaveHalfSize(_maxRadius);
             _radius = 0f;
+            _elapsedTicks = 0;
 
-            var ringDef = VVFleckDefOf.VV_Fleck_GoldenWaveRing;
-            if (ringDef != null)
+            if (VVFleckDefOf.VV_Fleck_RequiemWave != null)
             {
-                for (int i = 0; i < 2; i++)
-                {
-                    var data = FleckMaker.GetDataStatic(_center.WithY(AltitudeLayer.MoteOverhead.AltitudeFor()), map, ringDef, 1f + i * 0.6f);
-                    data.rotation = Rand.Range(0f, 360f);
-                    map.flecks.CreateFleck(data);
-                }
+                EndingVfxUtility.SpawnShockWave(map, _center, VVFleckDefOf.VV_Fleck_RequiemWave, _waveHalfSize);
             }
         }
 
@@ -65,8 +60,15 @@ namespace VVRace
             Scribe_Values.Look(ref _center, "center");
             Scribe_Values.Look(ref _radius, "radius", 0f);
             Scribe_Values.Look(ref _maxRadius, "maxRadius", 0f);
-            Scribe_Values.Look(ref _speed, "speed", MinSpeed);
+            Scribe_Values.Look(ref _waveHalfSize, "waveHalfSize", 0f);
+            Scribe_Values.Look(ref _elapsedTicks, "elapsedTicks", 0);
             Scribe_Values.Look(ref _dissolvedCount, "dissolvedCount", 0);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && _waveHalfSize <= 0f && _maxRadius > 0f)
+            {
+                _waveHalfSize = EndingVfxUtility.ShockWaveHalfSize(_maxRadius);
+                _elapsedTicks = Mathf.Max(0, EndingVfxUtility.ShockWaveArrivalTicks(_radius, _waveHalfSize, WaveDurationSecs));
+            }
         }
 
         protected override void Tick()
@@ -74,7 +76,9 @@ namespace VVRace
             base.Tick();
             if (!Spawned) { return; }
 
-            _radius += _speed;
+            _elapsedTicks++;
+            var secs = (_elapsedTicks + EndingVfxUtility.ShockWaveAgeLeadTicks) / 60f;
+            _radius = Mathf.Max(_radius, EndingVfxUtility.ShockWaveFrontAt(_waveHalfSize, secs, WaveDurationSecs));
             ReachCorpses();
             if (!Spawned) { return; }
 

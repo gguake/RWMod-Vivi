@@ -73,7 +73,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>VV_FairyFlower</defName>
     <label>fairy bloom</label>
-    <description>A flower imbued with the mana of the fairy vivis wrapped around the empress of the nightshade. When a non-baby vivi resonates with it, she soon turns into a fairy bound to the empress, and if she does not reach the everflower altar, a new fairy bloom sprouts.\n\nThe empress can use psychic power channeled through fairy blooms to forcibly bind non-baby vivis near them to herself. Conversely, linking fairy blooms to connect the empress to the everflower altar weakens her bond and frees only the vivis bound to those fairy blooms.\n\nIt can also be destroyed by attacks, but doing so makes the empress's attacks fiercer.</description>
+    <description>A flower imbued with the mana of the fairy vivis wrapped around the empress of the nightshade. When a vivi resonates with it, she soon turns into a fairy bound to the empress, and if she does not reach the everflower altar, a new fairy bloom sprouts.\n\nThe empress can use psychic power channeled through fairy blooms to forcibly bind vivis near them to herself. Conversely, linking fairy blooms to connect the empress to the everflower altar weakens her bond and frees only the vivis bound to those fairy blooms.\n\nIt can also be destroyed by attacks, but doing so makes the empress's attacks fiercer.</description>
     <thingClass>VVRace.Building_FairyFlower</thingClass>
     <graphicData>
       <texPath>Things/Building/VV_FairyFlower</texPath>

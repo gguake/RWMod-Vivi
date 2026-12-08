@@ -425,6 +425,7 @@ namespace VVRace
         public static FleckDef VV_Fleck_NeedleShard;
 
         public static FleckDef VV_Fleck_GoldenWaveRing;
+        public static FleckDef VV_Fleck_RequiemWave;
         public static FleckDef VV_Fleck_EndingPetal;
 
         public static FleckDef VV_Fleck_GoldenBloomPetal;
