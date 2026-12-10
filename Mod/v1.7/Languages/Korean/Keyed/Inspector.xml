@@ -35,6 +35,8 @@
 <VV_Inspector_AltarNoEverflower>안치된 영원꽃 없음</VV_Inspector_AltarNoEverflower>
 <VV_Inspector_AltarHeldResonator>동화 중인 공명자: {PAWN_labelShort}</VV_Inspector_AltarHeldResonator>
 <VV_Inspector_EverflowerEnshrined>영원꽃 제단에 안치됨</VV_Inspector_EverflowerEnshrined>
+<VV_Inspector_EnshrinedTrembling>꽃잎이 가늘게 떨리고 있습니다 (함께 설 비비 {0}/{1})</VV_Inspector_EnshrinedTrembling>
+<VV_Inspector_EnshrinedSettled>떨림이 잦아들었습니다 (함께 설 비비 {0}/{1})</VV_Inspector_EnshrinedSettled>
 <VV_Inspector_EverflowerAttunementLevelOnly>조율: {LEVEL}단계</VV_Inspector_EverflowerAttunementLevelOnly>
 <VV_Inspector_ApocryphaVitality>생명력: {0} / {1}</VV_Inspector_ApocryphaVitality>
 <VV_Inspector_ApocryphaShield>요정 장막: {0} / {1}</VV_Inspector_ApocryphaShield>

@@ -13,6 +13,9 @@ namespace VVRace
         private Sustainer _soundPlaying;
         public override Sustainer SoundPlaying => _soundPlaying;
 
+        public override string GetExplanation(Precept_Ritual ritual, RitualRoleAssignments assignments, float quality) =>
+            EverflowerRitualRules.GetEchoExplanation(ritual, assignments) ?? base.GetExplanation(ritual, assignments, quality);
+
         protected virtual int LastSilentStageIndex => 0;
 
         public override string CanStartRitualNow(TargetInfo target, Precept_Ritual ritual, Pawn selectedPawn = null, Dictionary<string, Pawn> forcedForRole = null)

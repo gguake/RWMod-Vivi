@@ -33,10 +33,11 @@ namespace VVRace
                 if (ending == null) { return null; }
 
                 var now = Find.TickManager.TicksGame;
-                var key = DescriptionKey(ending);
+                var altar = ending.Stage == ViviEndingStage.AltarUnlocked ? ViviEndingRequirements.AltarProgress() : default;
+                var key = DescriptionKey(ending, altar);
                 if (_cachedDescription == null || now != _cachedTick || key != _cachedKey)
                 {
-                    _cachedDescription = BuildDescription(ending) ?? string.Empty;
+                    _cachedDescription = BuildDescription(ending, altar) ?? string.Empty;
                     _cachedTick = now;
                     _cachedKey = key;
                 }
@@ -45,12 +46,19 @@ namespace VVRace
             }
         }
 
-        private static int DescriptionKey(ViviEndingQuest ending)
+        private static int DescriptionKey(ViviEndingQuest ending, (bool altar, bool enshrined, int attendeeCount) progress)
         {
-            var flags = (IsFederationHostile() ? 1 : 0) | (ending.IsCoreLost ? 2 : 0);
-            return Gen.HashCombineInt(
-                Gen.HashCombineInt((int)ending.Stage, ending.Tales.Delivered),
-                Gen.HashCombineInt(ending.Ruins.Investigated, flags));
+            var ruins = ending.Ruins;
+            var flags = (IsFederationHostile() ? 1 : 0) | (ending.IsCoreLost ? 2 : 0)
+                | (ruins.ReadingBonusGranted ? 4 : 0) | (ruins.RevealPending ? 8 : 0)
+                | (ruins.CoreExtracted ? 16 : 0) | (ruins.CoreDecoded ? 32 : 0)
+                | (progress.altar ? 64 : 0) | (progress.enshrined ? 128 : 0)
+                | (Find.Storyteller?.difficulty?.allowBigThreats == false ? 256 : 0);
+            var key = Gen.HashCombineInt((int)ending.Stage, ending.Tales.Delivered);
+            key = Gen.HashCombineInt(key, ruins.Investigated);
+            key = Gen.HashCombineInt(key, ruins.EchoSteps);
+            key = Gen.HashCombineInt(key, progress.attendeeCount);
+            return Gen.HashCombineInt(key, flags);
         }
 
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
@@ -66,14 +74,14 @@ namespace VVRace
                 if (ending == null) { yield break; }
 
                 var site = ending.Ruins.Site;
-                if (site != null && ending.Stage == ViviEndingStage.Ruins)
+                if (site != null && ending.Stage == ViviEndingStage.Ruins && !ending.Ruins.CoreExtracted)
                 {
                     yield return site;
                 }
             }
         }
 
-        private static string BuildDescription(ViviEndingQuest ending)
+        private static string BuildDescription(ViviEndingQuest ending, (bool altar, bool enshrined, int attendeeCount) progress)
         {
             var sb = new StringBuilder();
             var stage = ending.Stage;
@@ -88,10 +96,29 @@ namespace VVRace
                     break;
 
                 case ViviEndingStage.Resonance:
-                    sb.Append(LocalizeString_Etc.VV_Quest_EndingStageResonance.Translate().Resolve());
+                    sb.Append(LocalizeString_Etc.VV_Quest_EndingStageResonance.Translate(ViviAncientRuins.RequiredAttunementLevel).Resolve());
+                    sb.Append(ViviEndingRequirements.ResonanceStepsText(ending));
+                    if (ending.Ruins.RevealPending)
+                    {
+                        sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageResonancePending.Translate().Resolve());
+                    }
+                    else if (Find.Storyteller?.difficulty?.allowBigThreats == false)
+                    {
+                        sb.Append("\n\n").Append(LocalizeString_Etc.VV_Ritual_EchoProbePeaceful.Translate().Resolve());
+                    }
+                    else
+                    {
+                        sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageResonanceProbe.Translate(ViviAncientRuins.RequiredAttunementLevel).Resolve());
+                    }
                     break;
 
                 case ViviEndingStage.Ruins:
+                    if (ending.Ruins.AwaitingDecode)
+                    {
+                        sb.Append(LocalizeString_Etc.VV_Quest_EndingStageRuinsDecode.Translate().Resolve());
+                        AppendLostCore(sb, ending);
+                        break;
+                    }
                     var ruinsText = ending.Ruins.Investigated < ViviAncientRuins.EchoCount
                         ? LocalizeString_Etc.VV_Quest_EndingStageRuins.Translate(
                             ViviAncientRuins.RequiredAttunementLevel, ending.Ruins.Investigated, ViviAncientRuins.EchoCount).Resolve()
@@ -101,12 +128,8 @@ namespace VVRace
 
                 case ViviEndingStage.AltarUnlocked:
                     sb.Append(LocalizeString_Etc.VV_Quest_EndingStageAltar.Translate(Building_EverflowerAltar.RequiredAttunementLevel).Resolve());
-                    sb.Append(ViviEndingRequirements.AltarStepsText());
-                    if (ending.IsCoreLost)
-                    {
-                        sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageAltarCoreLost.Translate().Resolve());
-                        AppendHostility(sb);
-                    }
+                    sb.Append(ViviEndingRequirements.AltarStepsText(progress));
+                    AppendLostCore(sb, ending);
                     break;
 
                 case ViviEndingStage.Siege:
@@ -130,6 +153,13 @@ namespace VVRace
             }
 
             return sb.ToString();
+        }
+
+        private static void AppendLostCore(StringBuilder sb, ViviEndingQuest ending)
+        {
+            if (!ending.IsCoreLost) { return; }
+            sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageAltarCoreLost.Translate().Resolve());
+            AppendHostility(sb);
         }
 
         private static bool IsFederationHostile()

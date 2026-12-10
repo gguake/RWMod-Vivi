@@ -95,5 +95,12 @@
 
         public const string VV_Letter_FederationReactionLabel = nameof(VV_Letter_FederationReactionLabel);
         public const string VV_Letter_FederationReaction = nameof(VV_Letter_FederationReaction);
+        public const string VV_Letter_RuinEcho1BondLine = nameof(VV_Letter_RuinEcho1BondLine);
+        public const string VV_Letter_RuinTransitionLabel = nameof(VV_Letter_RuinTransitionLabel);
+        public const string VV_Letter_RuinTransition = nameof(VV_Letter_RuinTransition);
+        public const string VV_Letter_AmberCoreDecodedLabel = nameof(VV_Letter_AmberCoreDecodedLabel);
+        public const string VV_Letter_AmberCoreDecoded = nameof(VV_Letter_AmberCoreDecoded);
+        public const string VV_Letter_EndingRuinsDetectedProbe = nameof(VV_Letter_EndingRuinsDetectedProbe);
+        public const string VV_Letter_EndingRuinsDetectedRetry = nameof(VV_Letter_EndingRuinsDetectedRetry);
     }
 }

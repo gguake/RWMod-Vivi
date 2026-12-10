@@ -56,18 +56,20 @@
 <VV_Letter_EndingTale1>비비 연방에서 조율 의식을 마친 새 둥지에 오랜 관례에 따라 옛 동화책 첫 권을 보내왔습니다. 먼 옛날 아무도 시드는 법을 몰랐다는 거대한 꽃그늘을 그린 이야기입니다.</VV_Letter_EndingTale1>
 <VV_Letter_EndingTale2>비비 연방에서 관례에 따라 옛 동화책 두 번째 권을 보내왔습니다. 꽃그늘 아래 모든 둥지의 어머니라 불리던 왕관 쓴 지배자를 추억하는 이야기입니다.</VV_Letter_EndingTale2>
 <VV_Letter_EndingTale3>비비 연방에서 옛 동화책 세 번째 권을 보내왔습니다. 작은 빛들을 거느린 채 흔들리는 꽃그늘을 지키던 옛 여왕의 모습이 전해집니다.</VV_Letter_EndingTale3>
-<VV_Letter_EndingTale4>비비 연방에서 옛 동화책의 마지막 권을 보내왔습니다. 어둠이 덮친 날 여왕이 그늘 아래 아이들을 작은 빛으로 품고 먼 곳으로 떠나 영원히 행복하게 살았다는 결말이 담겨 있습니다.
-\n영원꽃은 더이상 자라지 않는것으로 보입니다만 동화책의 내용에는 더 거대한 영원꽃이 있었던것처럼 묘사됩니다. 방법을 찾기위해 언제부터, 어째서 동화책을 보내는지 연방에 물어볼 수 있습니다.</VV_Letter_EndingTale4>
+<VV_Letter_EndingTale4>비비 연방에서 옛 동화책의 마지막 권을 보내왔습니다. 꽃그늘에 어둠이 닥친 날, 여왕과 아이들이 어떻게 되었는지로 이야기가 끝을 맺습니다.
+\n영원꽃은 더 이상 자라지 않는 것으로 보이지만 동화책에는 지금보다 훨씬 거대한 꽃그늘이 묘사되어 있습니다. 방법을 찾기 위해 언제부터, 어째서 이 동화책을 보내는지 연방에 물어볼 수 있습니다.</VV_Letter_EndingTale4>
 
 <VV_Letter_EndingRuinsDetectedLabel>숨겨진 마나의 파장</VV_Letter_EndingRuinsDetectedLabel>
 <VV_Letter_EndingRuinsDetected>{PAWN_labelShort}(이)가 영원꽃과 공명한 순간, 멀지 않은 지역에서 순수하고도 강력한 마나의 파장이 짧게 느껴졌습니다.\n\n{PAWN_labelShort}(은)는 빠르게 그 위치를 지도에 표시했지만, 그곳은 평소 아무것도 없는 땅으로 알려져 있습니다. 하지만 영원꽃과 깊은 공명을 이루고 있는 로열 비비라면 이곳에서 무언가를 찾아낼 수 있을지도 모릅니다.</VV_Letter_EndingRuinsDetected>
+<VV_Letter_EndingRuinsDetectedProbe>거센 마나 파동이 멀리까지 퍼져 나갔습니다. 머지않아 이 파동에 이끌린 거대 말벌 무리가 정착지로 몰려올 것입니다.</VV_Letter_EndingRuinsDetectedProbe>
+<VV_Letter_EndingRuinsDetectedRetry>흐릿하게 흩어지던 마나의 잔향이 마침내 한 점으로 가라앉았습니다.\n\n그 위치는 지도에 표시되었지만 평소 아무것도 없는 땅으로 알려져 있습니다. 영원꽃과 깊은 공명을 이루고 있는 로열 비비라면 이곳에서 무언가를 찾아낼 수 있을지도 모릅니다.</VV_Letter_EndingRuinsDetectedRetry>
 <VV_Letter_EverflowerEcho5Label>겨울의 시작</VV_Letter_EverflowerEcho5Label>
 <VV_Letter_EverflowerEcho5>영원꽃에서 마나 파동이 퍼지자 {PAWN_labelShort}의 초정신 회로에 잡음이 흘러들었습니다. 이번에는 과거의 기억이 아니었습니다.\n\n수많은 이들의 속삭임과 뼈가 뒤틀리는 소리. 무언가가 마나의 흐름을 따라 다가오고 있었습니다.\n\n"......그리운...... 따스한......"\n"다시...... 그 꽃그늘로......"\n\n연결이 끊어졌습니다.</VV_Letter_EverflowerEcho5>
 
 <VV_Letter_EndingSiegeLabel>맥동하는 영원꽃</VV_Letter_EndingSiegeLabel>
-<VV_Letter_EndingSiege>제단의 마나 회로가 깨어나며 영원꽃이 다섯 번째 단계에 들어섰습니다. 영원꽃이 만개에 필요한 마나를 응축하기 시작했습니다.\n\n그러나 제단에서 멀리 퍼져 나간 파동과 멀리서도 식별되는 거대한 황금빛 영원꽃에 이끌려 외지인들과 거대 말벌 무리가 정착지로 몰려들고 있습니다. 응축이 끝날 때까지 제단과 동화 중인 공명자를 지켜야 합니다.</VV_Letter_EndingSiege>
-<VV_Letter_EndingSiegeFederation>영원꽃의 파동을 감지한 비비 연방이 동맹을 맺었습니다. 적이 쳐들어오면 연방이 지원군을 보내 함께 싸울 것입니다.</VV_Letter_EndingSiegeFederation>
-<VV_Letter_EndingSiegeFederationSupport>영원꽃의 파동을 감지한 비비 연방이 힘을 보태기로 했습니다. 적이 쳐들어오면 연방이 지원군을 보내 함께 싸울 것입니다.</VV_Letter_EndingSiegeFederationSupport>
+<VV_Letter_EndingSiege>제단의 마나 회로가 깨어나며 영원꽃이 다섯 번째 단계에 들어섰습니다. 영원꽃이 만개에 필요한 마나를 응축하기 시작했습니다.\n\n제단에서 멀리 퍼져 나간 파동과 거대한 황금빛 영원꽃에 이끌려 외지인들과 거대 말벌 무리가 정착지로 몰려들고 있습니다. 그러나 옛날과 달리 이번에는 단 위에 홀로 남은 이가 없습니다. 응축이 끝날 때까지 둥지 전체가 힘을 합쳐 제단과 동화 중인 공명자를 지켜야 합니다.</VV_Letter_EndingSiege>
+<VV_Letter_EndingSiegeFederation>큰 꽃이 우는 파동을 감지한 비비 연방이 오래된 관례대로 동맹을 맺고 날개를 보내기로 했습니다. 적이 쳐들어오면 연방이 지원군을 보내 함께 싸울 것입니다.</VV_Letter_EndingSiegeFederation>
+<VV_Letter_EndingSiegeFederationSupport>큰 꽃이 우는 파동을 감지한 비비 연방이 오래된 관례대로 날개를 보태기로 했습니다. 적이 쳐들어오면 연방이 지원군을 보내 함께 싸울 것입니다.</VV_Letter_EndingSiegeFederationSupport>
 <VV_Letter_EndingFederationAidLabel>비비 연방 지원군</VV_Letter_EndingFederationAidLabel>
 <VV_Letter_EndingFederationAid>비비 연방이 다시 만개하는 영원꽃을 지키기 위해 지원군을 파견했습니다. 이들은 한동안 함께 싸운 뒤 돌아갈 것입니다.</VV_Letter_EndingFederationAid>
 
@@ -94,11 +96,16 @@
 <VV_Letter_ReturnOfLife>여제의 결속에서 놓여났던 고대 비비 {PAWN_labelShort}(이)가 만개한 영원꽃의 힘으로 육체를 되찾고 정착지에 합류했습니다.</VV_Letter_ReturnOfLife>
 <VV_Letter_ReturnOfLifeGenes>고대 제국의 유전자:</VV_Letter_ReturnOfLifeGenes>
 <VV_Letter_RuinEcho1Label>산산조각 난 왕관</VV_Letter_RuinEcho1Label>
-<VV_Letter_RuinEcho1>{PAWN_labelShort}(이)가 폐허에 피어난 요정꽃에 손을 대자, 통증과 함께 끊어진 목소리가 전해졌습니다.\n\n"......무거워...... 목소리가...... 멈추질......"\n\n누군가의 조율이 무너지고 고왔던 몸이 검게 뒤틀리고 있었습니다. 정체 모를 무수한 아우성 사이로 겨우 알아들을 수 있는 한마디가 새어 나왔습니다.\n\n"......잠들 수 없어...... 내 아이들은...... 내가...... 누구였......"\n\n수많은 작은 빛들이 울부짖는 그림자를 겹겹이 감싸 묶은 채 어둠 너머로 가라앉았습니다.\n\n요정꽃이 흩어지며 거대한 유적이 모습을 드러냈습니다.</VV_Letter_RuinEcho1>
+<VV_Letter_RuinEcho1>{PAWN_labelShort}(이)가 폐허에 피어난 요정꽃에 손을 대자, 통증과 함께 끊어진 목소리가 전해졌습니다.\n\n"......무거워...... 목소리가...... 멈추질......"\n\n누군가의 조율이 무너지고 고왔던 몸이 검게 뒤틀리고 있었습니다.{BONDLINE}\n\n정체 모를 무수한 아우성 사이로 겨우 알아들을 수 있는 한마디가 새어 나왔습니다.\n\n"......잠들 수 없어...... 내 아이들은...... 내가...... 누구였......"\n\n수많은 작은 빛들이 울부짖는 그림자를 겹겹이 감싸 묶은 채 어둠 너머로 가라앉았습니다.\n\n요정꽃이 흩어지며 거대한 유적이 모습을 드러냈습니다.</VV_Letter_RuinEcho1>
+<VV_Letter_RuinEcho1BondLine>\n\n{PAWN_labelShort}에게는 낯설지 않은 무게였습니다. 다만 이쪽에는 끝이 없었습니다.</VV_Letter_RuinEcho1BondLine>
 <VV_Letter_RuinEcho2Label>빛으로 묶인 영혼들</VV_Letter_RuinEcho2Label>
 <VV_Letter_RuinEcho2>두 번째 요정꽃에 손을 대자, 앞서 본 것보다 더 오래된 기억이 {PAWN_labelShort}에게 흘러들었습니다.\n\n누군가 회로를 한계까지 열고 있었습니다. 쓰러져 가던 수많은 비비들이 작은 빛으로 변해 하나의 영혼으로 모여들었습니다.\n\n"......울지 마렴...... 작은 빛이 되면...... 아프지 않을......"\n"......단 한 명도...... 잃지 않게...... 내 품으로...... 전부......"\n\n모든 아이들이 빛으로 거두어진 들판에는 숨소리 하나 남지 않았습니다. 기억에서 깨어난 뒤에도 {PAWN_labelShort}(은)는 한동안 숨을 고르지 못했습니다.\n\n요정꽃이 흩어지며 더 깊은 회랑으로 향하는 길이 열렸습니다.</VV_Letter_RuinEcho2>
 <VV_Letter_RuinEcho3Label>불타는 둥지의 기억</VV_Letter_RuinEcho3Label>
 <VV_Letter_RuinEcho3>세 번째 요정꽃에 손을 대자, 이명과 함께 한층 더 오래된 기억이 {PAWN_labelShort}의 머릿속에 울렸습니다.\n\n거대한 제단 위로 황금빛 꽃잎이 가늘게 떨리고 있었습니다. 꽃그늘 아래는 자욱한 녹색 독성 구름과 불길로 뒤덮여 있었고, 공포에 질린 비비들이 도망치는 모습과 함께 총성과 폭발음이 스쳐 지나갔습니다.\n\n"......꽃들이...... 타들어 가고......"\n"......단 위에는...... 나 혼자뿐인데...... 이대로는 모두......"\n\n불타는 단 위에 선 그림자 곁에는 몇 점의 작은 빛만이 남아 있었습니다. {PAWN_labelShort}(은)는 식은땀을 흘리며 정신을 차렸습니다.\n\n요정꽃이 흩어지며 중심부를 감싼 원형 회랑으로 향하는 길이 열렸습니다.</VV_Letter_RuinEcho3>
 <VV_Letter_RuinEcho4Label>황금빛 꽃그늘</VV_Letter_RuinEcho4Label>
-<VV_Letter_RuinEcho4>제단 앞에 피어난 마지막 요정꽃에 손을 대자, 이곳에 남아 있던 가장 오래된 기억이 {PAWN_labelShort}의 눈앞에 펼쳐졌습니다.\n\n거대한 제단 위로 찬란한 황금빛 꽃이 피어 있었습니다. 따스한 꽃가루가 흩날리는 그늘 아래에서, 수많은 비비들이 바깥의 추위도 잊은 듯 아무런 걱정도 없는 평화로운 표정을 짓고 있었습니다.\n\n"......이 따스한 그늘 안에서...... 시드는 일 없이......"\n"......걱정 마렴...... 너희의 봄은...... 내가 끝까지......"\n\n다정한 속삭임 너머로, 단 위의 왕관을 쓴 어머니를 우러르며 그늘을 메운 군중이 일제히 부르는 이름이 울려 퍼졌습니다.\n\n"...한 우리의 여제, ......에게 축복을..."\n\n가장 선명했어야 할 이름은 함성과 함께 아득한 잡음에 묻혔고, 마지막 요정꽃이 흩어졌습니다. 이제 중심 제단에서 중요한 유물을 추출할 수 있습니다.</VV_Letter_RuinEcho4>
+<VV_Letter_RuinEcho4>제단 앞에 피어난 마지막 요정꽃에 손을 대자, 이곳에 남아 있던 가장 오래된 기억이 {PAWN_labelShort}의 눈앞에 펼쳐졌습니다.\n\n거대한 제단 위로 찬란한 황금빛 꽃이 피어 있었습니다. 따스한 꽃가루가 흩날리는 그늘 아래에서, 수많은 비비들이 바깥의 추위도 잊은 듯 아무런 걱정도 없는 평화로운 표정을 짓고 있었습니다.\n\n"......이 따스한 그늘 안에서...... 시드는 일 없이......"\n"......걱정 마렴...... 너희의 봄은...... 내가 끝까지......"\n\n다정한 속삭임 너머로, 단 위의 왕관을 쓴 어머니를 우러르며 그늘을 메운 군중이 일제히 부르는 이름이 울려 퍼졌습니다.\n\n"...한 우리의 여제, ......에게 축복을..."\n\n가장 선명했어야 할 이름은 함성과 함께 아득한 잡음에 묻혔고, 마지막 요정꽃이 조용히 흩어졌습니다.</VV_Letter_RuinEcho4>
+<VV_Letter_RuinTransitionLabel>남겨진 호박핵과 빈 자리</VV_Letter_RuinTransitionLabel>
+<VV_Letter_RuinTransition>동화는 작은 빛들이 여왕을 재워 주었다고 끝맺었지만, 첫 번째 꽃에서 들려온 목소리는 잠들 수 없다고 했습니다.\n\n기억 속 불타는 단 위에는 끝까지 한 사람뿐이었고, 그 둘레의 자리는 내내 비어 있었습니다. {PAWN_labelShort}(이)가 옛 제단에서 호박핵을 들어 올렸을 때, 그 밑면에는 회랑에서 요정꽃들을 제자리에 놓았을 때 보았던 여섯 줄의 무늬가 그대로 새겨져 있었습니다.\n\n그리고 가장 오래된 기억 속 꽃그늘에서는 아무도 시들지 않았습니다. 영원꽃이 다시 그만큼 자란다면, 여린 생을 타고난 둥지의 짧은 봄도 조금은 길어질지 모릅니다.\n\n이제 호박핵을 바닥에 내려놓은 뒤, 비비를 선택해 우클릭하여 밑면에 새겨진 회로를 해독해 볼 차례입니다.</VV_Letter_RuinTransition>
+<VV_Letter_AmberCoreDecodedLabel>해독된 제단의 회로</VV_Letter_AmberCoreDecodedLabel>
+<VV_Letter_AmberCoreDecoded>{PAWN_labelShort}(이)가 호박핵 밑면의 육각 무늬를 따라 마나를 흘려보내자, 옛 제단의 회로가 온전히 모습을 드러냈습니다.\n\n그 구조는 단 중앙의 공명자 홀로 모든 무게를 버티도록 지어진 것이 아니었습니다. 중앙을 감싸는 둘레의 자리들이 본래부터 마련되어 있었고, 과거의 여제는 그 자리를 비워 둔 채 홀로 단 위에 섰던 것입니다.\n\n이제 옛 제단의 호박핵으로 영원꽃 제단을 복원할 수 있습니다. 다만 만개 의식을 시작하려면 공명자 외에도 최소 {COUNT}명의 비비가 둘레에 함께 서야 합니다.</VV_Letter_AmberCoreDecoded>
 </LanguageData>

@@ -90,7 +90,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>VV_AncientRuinAltar</defName>
     <label>ancient everflower altar</label>
-    <description>The central altar of the old vivi empire, preserved intact within the barrier. It operates through an archotech relic pulsing with mysterious power.</description>
+    <description>The central altar of the old vivi empire, preserved intact within the barrier. An amber-hued core pulsing with mysterious power rests at its heart.</description>
     <descriptionHyperlinks>
       <ThingDef>VV_AncientAmberCore</ThingDef>
     </descriptionHyperlinks>
@@ -126,7 +126,7 @@
     <comps>
       <li Class="CompProperties_Usable">
         <useJob>UseItem</useJob>
-        <useLabel>Extract the relic</useLabel>
+        <useLabel>Extract the amber core</useLabel>
         <useDuration>600</useDuration>
       </li>
       <li Class="CompProperties_UseEffect">

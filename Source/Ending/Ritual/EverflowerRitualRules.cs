@@ -1,10 +1,48 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using System.Reflection;
 using Verse;
 
 namespace VVRace
 {
     public static class EverflowerRitualRules
     {
+        private static readonly FieldInfo RitualTargetField = AccessTools.Field(typeof(RitualRoleAssignments), "ritualTarget");
+
+        public static bool IsEchoEligible(PreceptDef def) =>
+            def == VVPreceptDefOf.VV_Attunement || def == VVPreceptDefOf.VV_ChangeWeatherRitual
+            || def == VVPreceptDefOf.VV_Fairyfication || def == VVPreceptDefOf.VV_Defairyfication;
+
+        public static string GetProbeWarning()
+        {
+            var ending = ViviEndingQuest.Current;
+            if (ending?.Stage != ViviEndingStage.Resonance || ending.Ruins.RevealPending) { return null; }
+
+            if (Find.Storyteller?.difficulty?.allowBigThreats == false)
+            {
+                return LocalizeString_Etc.VV_Ritual_EchoProbePeaceful.Translate().Resolve();
+            }
+
+            return LocalizeString_Etc.VV_Ritual_EchoProbeWarning.Translate().Resolve().Colorize(ColorLibrary.RedReadable);
+        }
+
+        public static string GetEchoExplanation(Precept_Ritual ritual, RitualRoleAssignments assignments = null)
+        {
+            var ending = ViviEndingQuest.Current;
+            if (ritual == null || ending?.Stage != ViviEndingStage.Resonance || ending.Ruins.RevealPending) { return null; }
+
+            var flower = assignments != null && RitualTargetField?.GetValue(assignments) is TargetInfo target
+                ? target.Thing as ArcanePlant_Everflower
+                : null;
+            if (flower != null && !ending.Ruins.CanFlowerAdvanceEcho(flower)) { return null; }
+
+            if (ritual.def == VVPreceptDefOf.VV_Manawave) { return GetProbeWarning(); }
+            if (ritual.def == VVPreceptDefOf.VV_Requiem) { return LocalizeString_Etc.VV_Ritual_EchoRequiemExcluded.Translate(); }
+
+            return IsEchoEligible(ritual.def) ? LocalizeString_Etc.VV_Ritual_EchoHint
+                .Translate(ending.Ruins.EchoSteps, ViviAncientRuins.RequiredEchoSteps).Resolve() : null;
+        }
+
         public static bool IsBlockedByEnding(ArcanePlant_Everflower everflower)
         {
             var quest = ViviEndingQuest.Current;

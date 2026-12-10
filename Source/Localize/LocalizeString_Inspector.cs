@@ -44,5 +44,7 @@
         public const string VV_Inspector_RuinDoomFlowerHint = nameof(VV_Inspector_RuinDoomFlowerHint);
         public const string VV_Inspector_RuinPuzzleFlowerHint = nameof(VV_Inspector_RuinPuzzleFlowerHint);
         public const string VV_Inspector_RuinPuzzleFlowerTethered = nameof(VV_Inspector_RuinPuzzleFlowerTethered);
+        public const string VV_Inspector_EnshrinedTrembling = nameof(VV_Inspector_EnshrinedTrembling);
+        public const string VV_Inspector_EnshrinedSettled = nameof(VV_Inspector_EnshrinedSettled);
     }
 }

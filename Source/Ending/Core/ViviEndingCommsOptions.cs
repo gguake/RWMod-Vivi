@@ -28,7 +28,7 @@ namespace VVRace
                 yield return MakeRepurchaseOption(ending, negotiator, faction, hostile, map);
             }
 
-            if (ending.Stage == ViviEndingStage.AltarUnlocked && !AmberCoreUtility.AnyAmberCoreExists())
+            if (ending.IsCoreRecoverable && !AmberCoreUtility.AnyAmberCoreExists())
             {
                 yield return MakeReplacementCoreOption(ending, negotiator, faction, hostile, map);
             }

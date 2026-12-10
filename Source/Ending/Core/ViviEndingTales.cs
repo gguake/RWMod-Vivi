@@ -87,6 +87,7 @@ namespace VVRace
             if (amount <= 0f || _readingPoints >= MaxReadingPoints) { return; }
 
             _readingPoints = Mathf.Min(MaxReadingPoints, _readingPoints + amount);
+            if (_readingPoints >= MaxReadingPoints) { _ending.Ruins.TryGrantReadingBonus(); }
         }
 
         public static string VolumeLabel(int volume)
@@ -200,6 +201,7 @@ namespace VVRace
         public void DebugSetReadingPoints(float points)
         {
             _readingPoints = Mathf.Clamp(points, 0f, MaxReadingPoints);
+            if (_readingPoints >= MaxReadingPoints) { _ending.Ruins.TryGrantReadingBonus(); }
         }
     }
 }

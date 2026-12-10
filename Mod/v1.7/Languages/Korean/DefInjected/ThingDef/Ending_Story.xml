@@ -18,8 +18,8 @@
 <VV_AncientRuinFairyFlowerIV.comps.CompUsable.useLabel>{0_label}에 손대기</VV_AncientRuinFairyFlowerIV.comps.CompUsable.useLabel>
 
 <VV_AncientRuinAltar.label>고대 영원꽃 제단</VV_AncientRuinAltar.label>
-<VV_AncientRuinAltar.description>결계 속에 온전히 보존되어 있던 옛 비비 제국의 중심 제단입니다. 신비한 힘이 느껴지는 초월공학 유물로 동작합니다.</VV_AncientRuinAltar.description>
-<VV_AncientRuinAltar.comps.CompUsable.useLabel>유물 꺼내기</VV_AncientRuinAltar.comps.CompUsable.useLabel>
+<VV_AncientRuinAltar.description>결계 속에 온전히 보존되어 있던 옛 비비 제국의 중심 제단입니다. 신비한 힘이 맥동하는 호박빛 핵이 그 중심에 자리하고 있습니다.</VV_AncientRuinAltar.description>
+<VV_AncientRuinAltar.comps.CompUsable.useLabel>호박핵 꺼내기</VV_AncientRuinAltar.comps.CompUsable.useLabel>
 
 <VV_RuinSpatialBarrier.label>공간 왜곡 결계</VV_RuinSpatialBarrier.label>
 <VV_RuinSpatialBarrier.description>강력한 마나가 공간 자체를 일그러뜨려 그 너머의 구조물을 감추고 모든 접근을 가로막고 있습니다. 앞선 구역의 요정꽃과 공명하면 결계가 걷힙니다.</VV_RuinSpatialBarrier.description>

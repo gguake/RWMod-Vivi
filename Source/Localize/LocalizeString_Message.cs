@@ -67,5 +67,11 @@
         public const string VV_Message_AssimilationBrokenRitual = nameof(VV_Message_AssimilationBrokenRitual);
 
         public const string VV_Message_ManaNotEnough = nameof(VV_Message_ManaNotEnough);
+        public const string VV_Message_EndingEcho1 = nameof(VV_Message_EndingEcho1);
+        public const string VV_Message_EndingEcho2 = nameof(VV_Message_EndingEcho2);
+        public const string VV_Message_EndingEchoReading = nameof(VV_Message_EndingEchoReading);
+        public const string VV_Message_EndingEchoRevealPending = nameof(VV_Message_EndingEchoRevealPending);
+        public const string VV_Message_EnshrinedTrembling = nameof(VV_Message_EnshrinedTrembling);
+        public const string VV_Message_EnshrinedSettled = nameof(VV_Message_EnshrinedSettled);
     }
 }

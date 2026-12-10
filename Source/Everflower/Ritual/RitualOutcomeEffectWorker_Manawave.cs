@@ -21,6 +21,15 @@ namespace VVRace
         public RitualOutcomeEffectWorker_Manawave() { }
         public RitualOutcomeEffectWorker_Manawave(RitualOutcomeEffectDef def) : base(def) { }
 
+        public override string Description
+        {
+            get
+            {
+                var warning = EverflowerRitualRules.GetProbeWarning();
+                return warning == null ? base.Description : base.Description + "\n\n" + warning;
+            }
+        }
+
         public override void Apply(float progress, Dictionary<Pawn, int> totalPresence, LordJob_Ritual jobRitual)
         {
             var quality = GetQuality(jobRitual, progress);
@@ -54,20 +63,10 @@ namespace VVRace
                 propagationSpeed: 0.5f,
                 doSoundEffects: false);
 
-            var blockRaids = ViviEndingQuest.Current?.ShouldSuppressThreats(map) == true;
-
-            if (!blockRaids && Rand.Chance(0.2f))
-            {
-                var incidentParms = new IncidentParms();
-                incidentParms.target = map;
-                incidentParms.points = StorytellerUtility.DefaultThreatPointsNow(everflower.Map) * Mathf.Max(0.5f, incidentScale);
-                incidentParms.forced = true;
-
-                if (VVIncidentDefOf.VV_TitanicHornetAssault.Worker.CanFireNow(incidentParms))
-                {
-                    Find.Storyteller.incidentQueue.Add(VVIncidentDefOf.VV_TitanicHornetAssault, GenTicks.TicksGame + Rand.Range(90000, 600000), incidentParms);
-                }
-            }
+            var ending = ViviEndingQuest.Current;
+            var blockRaids = ending?.ShouldSuppressThreats(map) == true;
+            var probing = ending?.IsManawaveProbeArmed(everflower) == true;
+            var raidQueued = !blockRaids && (probing || Rand.Chance(0.2f)) && QueueHornetAssault(map, incidentScale, probing);
 
             if (!blockRaids && Rand.Chance(0.1f))
             {
@@ -89,7 +88,27 @@ namespace VVRace
 
             def.effecter.Spawn(everflower, map).Cleanup();
             everflower.Notify_RitualComplete(quality);
-            ViviEndingQuest.Current?.Notify_EverflowerRitualCompleted(everflower, pawn);
+            if (probing) { ending.Notify_ManawaveProbeCompleted(everflower, pawn, raidQueued); }
+            else { ending?.Notify_EverflowerRitualCompleted(everflower, pawn); }
+        }
+
+        private static bool QueueHornetAssault(Map map, float incidentScale, bool retry)
+        {
+            if (retry && Find.Storyteller?.difficulty?.allowBigThreats == false) { return false; }
+
+            var incident = VVIncidentDefOf.VV_TitanicHornetAssault;
+            var parms = new IncidentParms
+            {
+                target = map,
+                points = StorytellerUtility.DefaultThreatPointsNow(map) * Mathf.Max(0.5f, incidentScale),
+                forced = true
+            };
+            if (!incident.Worker.CanFireNow(parms)) { return false; }
+
+            var fireTick = GenTicks.TicksGame + Rand.Range(90000, 600000);
+            if (retry) { Find.Storyteller.incidentQueue.Add(incident, fireTick, parms, retryDurationTicks: 60000); }
+            else { Find.Storyteller.incidentQueue.Add(incident, fireTick, parms); }
+            return true;
         }
     }
 }

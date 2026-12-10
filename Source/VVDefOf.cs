@@ -524,6 +524,10 @@ namespace VVRace
     public static class VVPreceptDefOf
     {
         public static PreceptDef VV_Attunement;
+        public static PreceptDef VV_Manawave;
+        public static PreceptDef VV_Requiem;
+        public static PreceptDef VV_Fairyfication;
+        public static PreceptDef VV_Defairyfication;
 
         public static PreceptDef VV_ChangeWeatherRitual;
 

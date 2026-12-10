@@ -1379,12 +1379,14 @@ namespace VVRace
         {
             _resealStartTick = -1;
 
-            if (ModsConfig.OdysseyActive && GravshipUtility.PlayerHasGravEngine(map))
-            {
-                ExpelInsideHexagonNearGravship();
-                return;
-            }
+            var look = ModsConfig.OdysseyActive && GravshipUtility.PlayerHasGravEngine(map)
+                ? ExpelInsideHexagonNearGravship()
+                : ExpelToWorldAsCaravan();
+            ViviEndingQuest.Current?.Ruins.Notify_ResealFinished(look);
+        }
 
+        private LookTargets ExpelToWorldAsCaravan()
+        {
             var snapshot = map.mapPawns.AllPawnsSpawned.ToList();
             for (int i = 0; i < snapshot.Count; i++)
             {
@@ -1431,18 +1433,20 @@ namespace VVRace
                     sendMessage: false);
             }
 
+            var look = caravan != null ? new LookTargets(caravan) : LookTargets.Invalid;
             Messages.Message(
                 LocalizeString_Message.VV_Message_RuinResealedExpelled.Translate(),
-                caravan != null ? new LookTargets(caravan) : LookTargets.Invalid,
+                look,
                 MessageTypeDefOf.NeutralEvent);
 
             if (wasCurrentMap && caravan != null)
             {
                 CameraJumper.TryJumpAndSelect(caravan);
             }
+            return look;
         }
 
-        private void ExpelInsideHexagonNearGravship()
+        private LookTargets ExpelInsideHexagonNearGravship()
         {
             var gravEngine = GravshipUtility.GetPlayerGravEngine_NewTemp(map);
             var anchor = gravEngine != null && gravEngine.Spawned
@@ -1478,10 +1482,9 @@ namespace VVRace
 
             RuinLayoutUtility.ResealAllStagesToNaturalGround(map, _origin, _rotation);
 
-            Messages.Message(
-                LocalizeString_Message.VV_Message_RuinResealedGravship.Translate(),
-                new LookTargets(anchor, map),
-                MessageTypeDefOf.NeutralEvent);
+            var look = new LookTargets(anchor, map);
+            Messages.Message(LocalizeString_Message.VV_Message_RuinResealedGravship.Translate(), look, MessageTypeDefOf.NeutralEvent);
+            return look;
         }
 
         #endregion
@@ -1733,6 +1736,11 @@ namespace VVRace
         {
             base.MapRemoved();
             CancelGallerySecurityAims();
+            if (_resealStartTick >= 0)
+            {
+                _resealStartTick = -1;
+                ViviEndingQuest.Current?.Ruins.Notify_ResealFinished(LookTargets.Invalid);
+            }
         }
 
         public override void ExposeData()

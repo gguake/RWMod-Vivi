@@ -32,6 +32,15 @@ namespace VVRace
             }
         }
 
+        public static bool HasActivePenalty(Pawn pawn)
+        {
+            var bond = pawn?.health?.hediffSet?.GetFirstHediffOfDef(VVHediffDefOf.VV_ViviFairyFollow);
+            var penaltyStats = bond?.def.GetModExtension<FairyBondPenaltyExtension>()?.penaltyStatFactors;
+            var factors = bond?.CurStage?.statFactors;
+            return !penaltyStats.NullOrEmpty() && factors != null &&
+                factors.Any(factor => penaltyStats.Contains(factor.stat) && !Mathf.Approximately(factor.value, 1f));
+        }
+
         private bool IsPenaltyFree
         {
             get

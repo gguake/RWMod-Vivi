@@ -176,5 +176,17 @@
         public const string VV_FailReason_RuinCoreLocked = nameof(VV_FailReason_RuinCoreLocked);
         public const string VV_FailReason_RuinCoreExtracted = nameof(VV_FailReason_RuinCoreExtracted);
         public const string VV_FailReason_RuinPuzzleSolved = nameof(VV_FailReason_RuinPuzzleSolved);
+        public const string VV_Quest_EndingStepEchoRitual = nameof(VV_Quest_EndingStepEchoRitual);
+        public const string VV_Quest_EndingStepEchoReading = nameof(VV_Quest_EndingStepEchoReading);
+        public const string VV_Quest_EndingStageResonanceProbe = nameof(VV_Quest_EndingStageResonanceProbe);
+        public const string VV_Quest_EndingStageResonancePending = nameof(VV_Quest_EndingStageResonancePending);
+        public const string VV_Quest_EndingStageRuinsDecode = nameof(VV_Quest_EndingStageRuinsDecode);
+        public const string VV_Quest_EndingStepAttendees = nameof(VV_Quest_EndingStepAttendees);
+        public const string VV_Quest_EndingStageAltarWarning = nameof(VV_Quest_EndingStageAltarWarning);
+        public const string VV_FailReason_CoreAlreadyDecoded = nameof(VV_FailReason_CoreAlreadyDecoded);
+        public const string VV_Ritual_EchoHint = nameof(VV_Ritual_EchoHint);
+        public const string VV_Ritual_EchoProbeWarning = nameof(VV_Ritual_EchoProbeWarning);
+        public const string VV_Ritual_EchoProbePeaceful = nameof(VV_Ritual_EchoProbePeaceful);
+        public const string VV_Ritual_EchoRequiemExcluded = nameof(VV_Ritual_EchoRequiemExcluded);
     }
 }

@@ -42,7 +42,7 @@
 <VV_Message_AssimilationBegan>{PAWN_labelShort} has entered full assimilation with the everflower and risen into the air.</VV_Message_AssimilationBegan>
 <VV_Message_AssimilationReleased>The full assimilation with the everflower has ended, and {PAWN_labelShort} has descended to the ground.</VV_Message_AssimilationReleased>
 <VV_Message_AssimilationBrokenRitual>{PAWN_labelShort} has collapsed and her assimilation with the everflower is broken. The full bloom ritual has been called off.</VV_Message_AssimilationBrokenRitual>
-<VV_Message_RuinCoreExtracted>{PAWN_labelShort} has extracted a core filled with mysterious power from the central altar.</VV_Message_RuinCoreExtracted>
+<VV_Message_RuinCoreExtracted>{PAWN_labelShort} has extracted the ancient amber core from the central altar.</VV_Message_RuinCoreExtracted>
 <VV_Message_RuinZoneUnsealed>The spatial distortion lifted, unsealing the inner sanctum zone.</VV_Message_RuinZoneUnsealed>
 <VV_Message_RuinPathGuideSpawned>A lingering wisp rises from the shattered doom bloom and drifts onward.</VV_Message_RuinPathGuideSpawned>
 <VV_Message_RuinTrialTriggered>A wrong step causes the doom bloom's lingering echo to spread...</VV_Message_RuinTrialTriggered>
@@ -53,8 +53,15 @@
 <VV_Message_RuinHexagonCompleted>The resonance circuit is complete, unsealing the central zone!</VV_Message_RuinHexagonCompleted>
 <VV_Message_RuinResealing>The ancient ruins' spatial distortion begins to close once more...</VV_Message_RuinResealing>
 <VV_Message_RuinResealedExpelled>The ancient ruins have sealed themselves behind the spatial distortion once more, expelling everyone outside.</VV_Message_RuinResealedExpelled>
-<VV_Message_RuinResealedGravship>The ancient ruins have sealed themselves behind the spatial distortion once more, expelling everyone outside.</VV_Message_RuinResealedGravship>
+<VV_Message_RuinResealedGravship>The ancient ruins have sealed themselves behind the spatial distortion once more, expelling everyone inside near the gravship.</VV_Message_RuinResealedGravship>
 <VV_Message_RuinCannotLandGravship>Cannot land a gravship here due to the ancient ruins' spatial distortion.</VV_Message_RuinCannotLandGravship>
 <VV_Message_RequiemResult>The requiem wave has passed, laying unattended corpses to rest ({COUNT}).</VV_Message_RequiemResult>
 <VV_Message_RequiemResultNone>The requiem wave has passed across the area.</VV_Message_RequiemResultNone>
+
+<VV_Message_EndingEcho1>After the everflower's wave died down, {PAWN_labelShort} sensed the same faint beat returning from afar.</VV_Message_EndingEcho1>
+<VV_Message_EndingEcho2>The returning mana echo grew clearer. {PAWN_labelShort} sensed that one more resonance would lock onto its source.</VV_Message_EndingEcho2>
+<VV_Message_EndingEchoReading>After reading through the old fairy tales, the lingering cadence of the final chapter settled clearly in the colony's mind, bringing the hidden echo one step closer.</VV_Message_EndingEchoReading>
+<VV_Message_EndingEchoRevealPending>The echo's source is still too hazy to pinpoint. Another attempt to lock onto it will occur automatically soon.</VV_Message_EndingEchoRevealPending>
+<VV_Message_EnshrinedTrembling>The petals of the everflower atop the altar are trembling faintly. More vivis are needed to stand with it ({0}/{1}).</VV_Message_EnshrinedTrembling>
+<VV_Message_EnshrinedSettled>The trembling of the everflower atop the altar has settled. Enough vivis are gathered to stand together ({0}/{1}).</VV_Message_EnshrinedSettled>
 </LanguageData>

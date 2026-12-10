@@ -82,8 +82,8 @@ namespace VVRace
         {
             get
             {
-                if (_ruins.CoreExtracted) { return ViviEndingStage.AltarUnlocked; }
-                if (_ruins.HasCoordinates) { return ViviEndingStage.Ruins; }
+                if (_ruins.CoreDecoded) { return ViviEndingStage.AltarUnlocked; }
+                if (_ruins.CoreExtracted || _ruins.HasCoordinates) { return ViviEndingStage.Ruins; }
                 if (_ruins.TraditionInquired) { return ViviEndingStage.Resonance; }
                 return ViviEndingStage.Tales;
             }
@@ -127,12 +127,21 @@ namespace VVRace
 
         public bool IsAwaitingCoronation => Stage == ViviEndingStage.Coronation;
 
-        // 제단 단계에서 코어와 제단이 어디에도 없으면 분실로 본다. 설명란이 매 프레임 읽으므로 잠시 캐시한다.
+        public bool IsCoreRecoverable
+        {
+            get
+            {
+                var stage = Stage;
+                return stage == ViviEndingStage.AltarUnlocked || (stage == ViviEndingStage.Ruins && _ruins.CoreExtracted);
+            }
+        }
+
+        // 퀘스트 설명이 매 프레임 조회하므로 맵·캐러밴의 소지품 검색 결과를 잠시 보관한다.
         public bool IsCoreLost
         {
             get
             {
-                if (Stage != ViviEndingStage.AltarUnlocked) { return false; }
+                if (!IsCoreRecoverable) { return false; }
 
                 var now = Find.TickManager.TicksGame;
                 if (_coreLostCheckTick < 0 || now < _coreLostCheckTick || now - _coreLostCheckTick >= CoreLostCacheTicks)
@@ -264,6 +273,10 @@ namespace VVRace
 
                 switch (Stage)
                 {
+                    case ViviEndingStage.Resonance:
+                        _ruins.TickResonance();
+                        break;
+
                     case ViviEndingStage.Ruins:
                         _ruins.TickSite();
                         break;
@@ -300,13 +313,14 @@ namespace VVRace
             _tales.DeliverNext(everflower, federation);
         }
 
-        public bool Notify_EverflowerRitualCompleted(ArcanePlant_Everflower everflower, Pawn resonator)
-        {
-            if (everflower == null || everflower.Destroyed || everflower.Faction != Faction.OfPlayer) { return false; }
-            if (Stage != ViviEndingStage.Resonance) { return false; }
+        public bool Notify_EverflowerRitualCompleted(ArcanePlant_Everflower everflower, Pawn resonator) =>
+            Stage == ViviEndingStage.Resonance && _ruins.NotifyEligibleRitual(everflower, resonator);
 
-            return _ruins.TryDetectOnRitual(everflower, resonator);
-        }
+        public bool IsManawaveProbeArmed(ArcanePlant_Everflower everflower) =>
+            Stage == ViviEndingStage.Resonance && _ruins.IsProbeArmed(everflower);
+
+        public bool Notify_ManawaveProbeCompleted(ArcanePlant_Everflower everflower, Pawn resonator, bool raidQueued) =>
+            Stage == ViviEndingStage.Resonance && _ruins.NotifyManawaveProbe(everflower, resonator, raidQueued);
 
         public bool Notify_GrandAttunementCompleted(ArcanePlant_Everflower everflower, float quality)
         {
@@ -388,9 +402,32 @@ namespace VVRace
 
         public string GetEverflowerInspectString(ArcanePlant_Everflower everflower)
         {
-            if (!IsAnchor(everflower) || !IsEndingActive) { return null; }
+            if (IsAnchor(everflower) && IsEndingActive)
+            {
+                return LocalizeString_Inspector.VV_Inspector_EndingBloom.Translate(BloomProgress.ToStringPercent().Named("PERCENT")).Resolve();
+            }
 
-            return LocalizeString_Inspector.VV_Inspector_EndingBloom.Translate(BloomProgress.ToStringPercent().Named("PERCENT")).Resolve();
+            if (!AwaitingFullBloom(everflower)) { return null; }
+
+            var count = ViviEndingRequirements.CountAttendableVivi(everflower);
+            var need = RitualOutcomeEffectWorker_GrandAttunement.MinViviParticipants;
+            var key = count >= need ? LocalizeString_Inspector.VV_Inspector_EnshrinedSettled : LocalizeString_Inspector.VV_Inspector_EnshrinedTrembling;
+            return key.Translate(count, need).Resolve();
+        }
+
+        private bool AwaitingFullBloom(ArcanePlant_Everflower flower) =>
+            Stage == ViviEndingStage.AltarUnlocked && flower?.Spawned == true && flower.EverflowerComp.IsEnshrined
+            && flower.AttunementLevel == Building_EverflowerAltar.RequiredAttunementLevel;
+
+        public void Notify_EverflowerEnshrined(ArcanePlant_Everflower flower)
+        {
+            if (!AwaitingFullBloom(flower)) { return; }
+            ViviEndingRequirements.ClearAttendanceCache();
+            var count = ViviEndingRequirements.CountAttendableVivi(flower);
+            var need = RitualOutcomeEffectWorker_GrandAttunement.MinViviParticipants;
+            var settled = count >= need;
+            var key = settled ? LocalizeString_Message.VV_Message_EnshrinedSettled : LocalizeString_Message.VV_Message_EnshrinedTrembling;
+            Messages.Message(key.Translate(count, need), flower, settled ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent);
         }
 
         public void BeginAssimilation(Pawn resonator, ArcanePlant_Everflower everflower)

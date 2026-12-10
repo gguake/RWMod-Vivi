@@ -12,11 +12,8 @@ namespace VVRace
         public const int EchoCount = 4;
         public const int RequiredAttunementLevel = 4;
 
-        public const float DetectionBaseChance = 0.20f;
-        public const float DetectionReadingMaxBonus = 0.40f;
-        public const float DetectionManaMaxBonus = 0.10f;
-        public const float DetectionFailureBonusStep = 0.10f;
-        public const float DetectionMapManaForMaxBonus = 200000f;
+        public const int RequiredEchoSteps = 3;
+        private const int CurrentDataVersion = 1;
 
         private const int MinSiteDistance = 6;
         private const int MaxSiteDistance = 14;
@@ -43,7 +40,14 @@ namespace VVRace
         private readonly ViviEndingQuest _ending;
 
         private bool _traditionInquired;
-        private int _detectionFailures;
+        private int _dataVersion = CurrentDataVersion;
+        private int _echoSteps;
+        private bool _readingBonusGranted;
+        private bool _revealPending;
+        private bool _probeRaidQueued;
+        private bool _coreDecoded;
+        private bool _transitionLetterSent;
+        private Pawn _coreExtractor;
         private PlanetTile _tile = PlanetTile.Invalid;
         private Site _site;
         private int _investigated;
@@ -51,7 +55,12 @@ namespace VVRace
         private bool _coreExtracted;
 
         public bool TraditionInquired => _traditionInquired;
-        public int DetectionFailures => _detectionFailures;
+        public int EchoSteps => _echoSteps;
+        public bool ReadingBonusGranted => _readingBonusGranted;
+        public bool RevealPending => _revealPending;
+        public bool IsResonating => _traditionInquired && !HasCoordinates && !_coreExtracted;
+        public bool CoreDecoded => _coreDecoded;
+        public bool AwaitingDecode => _coreExtracted && !_coreDecoded;
         public bool HasCoordinates => _tile.Valid;
         public PlanetTile Tile => _tile;
         public Site Site => _site != null && !_site.Destroyed ? _site : null;
@@ -77,12 +86,39 @@ namespace VVRace
                 }
             }
 
-            Scribe_Values.Look(ref _detectionFailures, "detectionFailures", 0);
+            Scribe_Values.Look(ref _dataVersion, "dataVersion", 0);
             Scribe_Values.Look(ref _tile, "tile", PlanetTile.Invalid);
             Scribe_References.Look(ref _site, "site");
             Scribe_Values.Look(ref _investigated, "investigated", 0);
             Scribe_Values.Look(ref _hexagonSolved, "hexagonSolved", false);
             Scribe_Values.Look(ref _coreExtracted, "coreExtracted", false);
+            Scribe_Values.Look(ref _echoSteps, "echoSteps", 0);
+            Scribe_Values.Look(ref _readingBonusGranted, "readingBonusGranted", false);
+            Scribe_Values.Look(ref _revealPending, "revealPending", false);
+            Scribe_Values.Look(ref _probeRaidQueued, "probeRaidQueued", false);
+            Scribe_Values.Look(ref _coreDecoded, "coreDecoded", false);
+            Scribe_Values.Look(ref _transitionLetterSent, "transitionLetterSent", false);
+            Scribe_References.Look(ref _coreExtractor, "coreExtractor");
+
+            if (Scribe.mode == LoadSaveMode.LoadingVars && _dataVersion < CurrentDataVersion)
+            {
+                int failures = 0;
+                Scribe_Values.Look(ref failures, "detectionFailures", 0);
+                MigrateLegacy(failures);
+                _dataVersion = CurrentDataVersion;
+            }
+        }
+
+        private void MigrateLegacy(int failures)
+        {
+            if (_coreExtracted)
+            {
+                _coreDecoded = true;
+                _transitionLetterSent = true;
+            }
+
+            if (_coreExtracted || HasCoordinates) { _echoSteps = RequiredEchoSteps; }
+            else if (_traditionInquired) { _echoSteps = Mathf.Clamp(failures, 0, RequiredEchoSteps - 1); }
         }
 
         public static bool IsQualified(Pawn pawn)
@@ -102,47 +138,99 @@ namespace VVRace
         public void CompleteTraditionInquiry()
         {
             _traditionInquired = true;
+            TryGrantReadingBonus();
         }
 
-        public float GetDetectionChance(Map map)
+        public bool TryGrantReadingBonus()
         {
-            var readingBonus = _ending.Tales.ReadingProgress * DetectionReadingMaxBonus;
-            var mapMana = map?.GetManaComponent()?.TotalMapMana() ?? 0f;
-            var manaBonus = Mathf.Clamp01(mapMana / DetectionMapManaForMaxBonus) * DetectionManaMaxBonus;
-            var failureBonus = _detectionFailures * DetectionFailureBonusStep;
-            return Mathf.Clamp01(DetectionBaseChance + readingBonus + manaBonus + failureBonus);
+            if (!IsResonating || _readingBonusGranted || _ending.Tales.ReadingProgress < 1f) { return false; }
+            _readingBonusGranted = true;
+            if (_echoSteps >= RequiredEchoSteps - 1) { return false; }
+
+            ++_echoSteps;
+            Messages.Message(LocalizeString_Message.VV_Message_EndingEchoReading.Translate(), MessageTypeDefOf.PositiveEvent);
+            return true;
         }
 
-        public bool TryDetectOnRitual(ArcanePlant_Everflower everflower, Pawn resonator)
-        {
-            if (!_traditionInquired || HasCoordinates || _coreExtracted) { return false; }
-            if (everflower == null || everflower.Destroyed || everflower.Faction != Faction.OfPlayer) { return false; }
-            if (everflower.AttunementLevel < RequiredAttunementLevel) { return false; }
+        public bool CanFlowerAdvanceEcho(ArcanePlant_Everflower flower) => CanAdvanceEcho(flower);
 
-            var chance = GetDetectionChance(everflower.MapHeld);
-            if (!Rand.Chance(chance))
+        private bool CanAdvanceEcho(ArcanePlant_Everflower flower) =>
+            IsResonating && flower != null && !flower.Destroyed && flower.Faction == Faction.OfPlayer
+            && flower.AttunementLevel >= RequiredAttunementLevel;
+
+        public bool IsProbeArmed(ArcanePlant_Everflower flower) => CanAdvanceEcho(flower) && !_revealPending;
+
+        public bool NotifyEligibleRitual(ArcanePlant_Everflower flower, Pawn resonator)
+        {
+            if (!CanAdvanceEcho(flower)) { return false; }
+            TryGrantReadingBonus();
+            return AdvanceEcho(1, flower, resonator);
+        }
+
+        public bool NotifyManawaveProbe(ArcanePlant_Everflower flower, Pawn resonator, bool raidQueued)
+        {
+            if (!IsProbeArmed(flower)) { return false; }
+            _probeRaidQueued |= raidQueued;
+            return AdvanceEcho(RequiredEchoSteps, flower, resonator);
+        }
+
+        private bool AdvanceEcho(int steps, ArcanePlant_Everflower flower, Pawn resonator)
+        {
+            var discoverer = resonator ?? ViviEndingUtility.ResonatorOf(flower);
+            if (_echoSteps + steps >= RequiredEchoSteps)
             {
-                ++_detectionFailures;
-                return false;
+                _echoSteps = RequiredEchoSteps - 1;
+                return TryCompleteReveal(discoverer, flower);
             }
 
-            var discoverer = resonator ?? ViviEndingUtility.ResonatorOf(everflower);
-            return RevealRuins(discoverer);
+            _echoSteps += steps;
+            var key = _echoSteps == 1 ? LocalizeString_Message.VV_Message_EndingEcho1 : LocalizeString_Message.VV_Message_EndingEcho2;
+            Messages.Message(ViviEndingUtility.TranslateWithResonator(key, discoverer), flower, MessageTypeDefOf.PositiveEvent);
+            return false;
         }
 
-        public bool RevealRuins(Pawn discoverer = null, bool sendLetter = true)
+        private bool TryCompleteReveal(Pawn discoverer, Thing look, bool isRetry = false)
+        {
+            if (RevealRuins(discoverer, sendLetter: true, isRetry: isRetry)) { return true; }
+            if (!_revealPending)
+            {
+                _revealPending = true;
+                Messages.Message(LocalizeString_Message.VV_Message_EndingEchoRevealPending.Translate(),
+                    look != null ? new LookTargets(look) : LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
+            }
+            return false;
+        }
+
+        public void TickResonance()
+        {
+            if (_revealPending)
+            {
+                TryCompleteReveal(null, null, isRetry: true);
+            }
+        }
+
+        public bool RevealRuins(Pawn discoverer = null, bool sendLetter = true, bool isRetry = false)
         {
             if (HasCoordinates) { return Site != null; }
             if (!TryFindSiteTile(out var tile)) { return false; }
 
-            _tile = tile;
-            if (!SpawnSite()) { return false; }
+            if (!SpawnSite(tile)) { return false; }
+
+            _echoSteps = RequiredEchoSteps;
+            _revealPending = false;
 
             if (sendLetter)
             {
+                var body = isRetry
+                    ? LocalizeString_Letter.VV_Letter_EndingRuinsDetectedRetry.Translate()
+                    : ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_EndingRuinsDetected, discoverer);
+                if (_probeRaidQueued)
+                {
+                    body += "\n\n" + LocalizeString_Letter.VV_Letter_EndingRuinsDetectedProbe.Translate();
+                }
                 Find.LetterStack.ReceiveLetter(
                     LocalizeString_Letter.VV_Letter_EndingRuinsDetectedLabel.Translate(),
-                    ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_EndingRuinsDetected, discoverer),
+                    body,
                     LetterDefOf.PositiveEvent,
                     new LookTargets(_site),
                     null,
@@ -154,9 +242,18 @@ namespace VVRace
 
         public void TickSite()
         {
-            if (!HasCoordinates || _coreExtracted || Site != null) { return; }
+            if (_coreExtracted)
+            {
+                if (!_coreDecoded && !_transitionLetterSent && (Site == null || !Site.HasMap))
+                {
+                    Notify_ResealFinished(LookTargets.Invalid);
+                }
+                return;
+            }
 
-            if (SpawnSite())
+            if (!HasCoordinates || Site != null) { return; }
+
+            if (SpawnSite(_tile))
             {
                 Log.Warning("[ViViRace] the ancient ruins site disappeared before its core was extracted; restored it at the same tile.");
             }
@@ -333,14 +430,15 @@ namespace VVRace
             return false;
         }
 
-        private bool SpawnSite()
+        private bool SpawnSite(PlanetTile tile)
         {
             var partDef = VVSitePartDefOf.VV_AncientRuins;
             var siteDef = VVWorldObjectDefOf.VV_AncientRuins;
-            if (partDef == null || siteDef == null || !_tile.Valid) { return false; }
+            if (partDef == null || siteDef == null || !tile.Valid) { return false; }
 
-            var site = SiteMaker.MakeSite(partDef, _tile, null, ifHostileThenMustRemainHostile: false, worldObjectDef: siteDef);
+            var site = SiteMaker.MakeSite(partDef, tile, null, ifHostileThenMustRemainHostile: false, worldObjectDef: siteDef);
             Find.WorldObjects.Add(site);
+            _tile = tile;
             _site = site;
             return true;
         }
@@ -368,10 +466,22 @@ namespace VVRace
             if (index != _investigated + 1 || index < 1 || index > EchoCount) { return; }
 
             _investigated = index;
+            TaggedString body;
+            if (index == 1)
+            {
+                var bondLine = Hediff_ViviFairyFollow.HasActivePenalty(pawn)
+                    ? ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_RuinEcho1BondLine, pawn).Resolve()
+                    : string.Empty;
+                body = ViviEndingUtility.TranslateWithResonator(EchoTextKeys[0], pawn, bondLine.Named("BONDLINE"));
+            }
+            else
+            {
+                body = ViviEndingUtility.TranslateWithResonator(EchoTextKeys[index - 1], pawn);
+            }
 
             Find.LetterStack.ReceiveLetter(
                 EchoLabelKeys[index - 1].Translate(),
-                ViviEndingUtility.TranslateWithResonator(EchoTextKeys[index - 1], pawn),
+                body,
                 LetterDefOf.NeutralEvent,
                 pawn != null ? new LookTargets(pawn) : LookTargets.Invalid,
                 null,
@@ -435,6 +545,7 @@ namespace VVRace
             }
 
             _coreExtracted = true;
+            _coreExtractor = pawn;
 
             var target = addedToInventory ? new LookTargets(pawn) : new LookTargets(core);
             Messages.Message(
@@ -444,6 +555,37 @@ namespace VVRace
 
             map.GetComponent<MapComponent_ViviAncientRuins>()?.BeginResealSequence();
             return core;
+        }
+
+        public void Notify_ResealFinished(LookTargets look)
+        {
+            if (!_coreExtracted || _coreDecoded || _transitionLetterSent) { return; }
+            _transitionLetterSent = true;
+            Find.LetterStack.ReceiveLetter(LocalizeString_Letter.VV_Letter_RuinTransitionLabel.Translate(),
+                ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_RuinTransition, _coreExtractor),
+                LetterDefOf.NeutralEvent, look, null, _ending.Quest);
+        }
+
+        public AcceptanceReport CanDecodeCore(Pawn pawn)
+        {
+            if (!_coreExtracted) { return false; }
+            if (_coreDecoded) { return LocalizeString_Etc.VV_FailReason_CoreAlreadyDecoded.Translate(); }
+            if (pawn == null || pawn.Faction != Faction.OfPlayer || !pawn.IsVivi())
+            {
+                return LocalizeString_Etc.VV_FailReason_NotVivi.Translate();
+            }
+            return true;
+        }
+
+        public bool DecodeCore(Pawn pawn, Thing core)
+        {
+            if (!CanDecodeCore(pawn).Accepted) { return false; }
+            _coreDecoded = true;
+            Find.LetterStack.ReceiveLetter(LocalizeString_Letter.VV_Letter_AmberCoreDecodedLabel.Translate(),
+                ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_AmberCoreDecoded, pawn,
+                    RitualOutcomeEffectWorker_GrandAttunement.MinViviParticipants.Named("COUNT")),
+                LetterDefOf.PositiveEvent, core != null ? new LookTargets(core) : LookTargets.Invalid, null, _ending.Quest);
+            return true;
         }
 
         public bool GrantReplacementCore(Map map)
@@ -465,9 +607,40 @@ namespace VVRace
             Investigate(_investigated + 1, pawn, null);
         }
 
+        public bool DebugRevealRuins(Pawn pawn)
+        {
+            if (!IsResonating) { return false; }
+            return AdvanceEcho(RequiredEchoSteps, null, pawn);
+        }
+
+        public void DebugAdvanceEcho(ArcanePlant_Everflower flower)
+        {
+            if (IsResonating) { AdvanceEcho(1, flower, null); }
+        }
+
+        public void DebugExtractCore(Map map, IntVec3 cell)
+        {
+            if (map == null || _coreExtracted) { return; }
+            var core = ThingMaker.MakeThing(VVThingDefOf.VV_AncientAmberCore);
+            if (!GenPlace.TryPlaceThing(core, cell, map, ThingPlaceMode.Near)) { return; }
+            _investigated = EchoCount;
+            _hexagonSolved = true;
+            _coreExtracted = true;
+            _transitionLetterSent = true;
+        }
+
+        public void DebugDecodeCore()
+        {
+            if (AwaitingDecode) { _coreDecoded = true; }
+        }
+
         public void DebugComplete()
         {
             _traditionInquired = true;
+            _echoSteps = RequiredEchoSteps;
+            _revealPending = false;
+            _coreDecoded = true;
+            _transitionLetterSent = true;
             _investigated = EchoCount;
             _hexagonSolved = true;
             _coreExtracted = true;

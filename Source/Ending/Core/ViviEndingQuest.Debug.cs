@@ -24,6 +24,21 @@ namespace VVRace
                 yield return EndingVfxUtility.DevAction($"DEV: Deliver fairy tale {_tales.Delivered + 1}", () => DebugDeliverTale(everflower));
             }
 
+            if (stage == ViviEndingStage.Resonance)
+            {
+                yield return EndingVfxUtility.DevAction("DEV: Echo step +1", () => _ruins.DebugAdvanceEcho(everflower));
+            }
+
+            if (stage == ViviEndingStage.Ruins && !_ruins.CoreExtracted)
+            {
+                yield return EndingVfxUtility.DevAction("DEV: Extract core (undecoded)", () => _ruins.DebugExtractCore(everflower.Map, everflower.Position));
+            }
+
+            if (_ruins.AwaitingDecode)
+            {
+                yield return EndingVfxUtility.DevAction("DEV: Decode core now", _ruins.DebugDecodeCore);
+            }
+
             if (stage < ViviEndingStage.AltarUnlocked)
             {
                 yield return EndingVfxUtility.DevAction("DEV: Unlock altar now", DebugUnlockAltar);
@@ -218,7 +233,7 @@ namespace VVRace
                     return Stage != ViviEndingStage.Tales;
 
                 case ViviEndingStage.Resonance:
-                    return _ruins.RevealRuins(ViviEndingUtility.ResonatorOf(ResolveDebugEverflower(context)));
+                    return _ruins.DebugRevealRuins(ViviEndingUtility.ResonatorOf(ResolveDebugEverflower(context)));
 
                 case ViviEndingStage.Ruins:
                     _ruins.DebugComplete();
@@ -310,6 +325,8 @@ namespace VVRace
             _bloomStarted = false;
             _tales = new ViviEndingTales(this);
             _ruins = new ViviAncientRuins(this);
+            _coreLostCheckTick = -1;
+            ViviEndingRequirements.ClearAttendanceCache();
             _epilogue = new ViviEndingEpilogue(this);
             InvalidatePartCache();
         }

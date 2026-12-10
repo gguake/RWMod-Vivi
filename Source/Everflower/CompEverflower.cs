@@ -532,6 +532,7 @@ namespace VVRace
                 {
                     VVEffecterDefOf.VV_Effecter_AltarEnshrine?.Spawn(parent.Position, map).Cleanup();
                     Messages.Message(LocalizeString_Message.VV_Message_EverflowerEnshrined.Translate(), parent, MessageTypeDefOf.PositiveEvent);
+                    ViviEndingQuest.Current?.Notify_EverflowerEnshrined(Everflower);
                 }
             }
         }
