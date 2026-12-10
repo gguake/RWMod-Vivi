@@ -176,7 +176,7 @@
   <HediffDef>
     <defName>VV_ViviFairyFollow</defName>
     <label>vivi fairy</label>
-    <description>A fairy vivi is bound, aiding learning and focus and sometimes absorbing damage. too many bound fairies steadily increase fatigue.</description>
+    <description>A fairy vivi is bound, aiding learning and focus and sometimes absorbing damage. Too many bound fairies steadily increase fatigue.</description>
     <hediffClass>VVRace.Hediff_ViviFairyFollow</hediffClass>
     <defaultLabelColor>(0,1,1)</defaultLabelColor>
     

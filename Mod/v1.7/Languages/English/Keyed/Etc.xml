@@ -110,10 +110,10 @@
 <VV_FloatMenu_ActivateApocryphaNeedle>Activate ancient eltex needle</VV_FloatMenu_ActivateApocryphaNeedle>
 <VV_FailReason_ApocryphaNeedleDormant>cannot be activated yet</VV_FailReason_ApocryphaNeedleDormant>
 <VV_TextMote_ApocryphaStunImmune>Stun immune</VV_TextMote_ApocryphaStunImmune>
-<VV_Speech_AsphodelRebirth1>...No... not alone... I'll crumble, just like that day...</VV_Speech_AsphodelRebirth1>
+<VV_Speech_AsphodelRebirth1>...No... on my own... I'll crumble, just like that day...</VV_Speech_AsphodelRebirth1>
 <VV_Speech_AsphodelRebirth2>...Before they're hurt... all of them... into my embrace...</VV_Speech_AsphodelRebirth2>
 <VV_Speech_AsphodelEmbrace>...All of you... into my embrace...</VV_Speech_AsphodelEmbrace>
-<VV_Speech_AsphodelDeath>...The weight... into flowers... within this shade... my children, now...</VV_Speech_AsphodelDeath>
+<VV_Speech_AsphodelDeath>...The weight... into the flower... within this shade... my children, now...</VV_Speech_AsphodelDeath>
 <VV_Speech_AsphodelGuardFlower>...My flower... I must protect...</VV_Speech_AsphodelGuardFlower>
 <VV_Quest_EndingName>Dawn in full bloom</VV_Quest_EndingName>
 <VV_Quest_EndingDesc>By long-standing custom, the vivi federation has begun sending old fairy tale books to the new nest that resonates with an everflower.\n\nWhether you will witness the everflower come into full bloom as in legends of old depends on you.</VV_Quest_EndingDesc>
@@ -121,7 +121,7 @@
 <VV_Quest_EndingStageInquiry>All the old fairy tale books have arrived. Contact the vivi federation via comms console to ask about the custom surrounding the fairy tale books and the everflower.</VV_Quest_EndingStageInquiry>
 <VV_Quest_EndingStageResonance>The vivi federation did not know the original reason behind the three customs either, but they shared an old log telling how, after a great wave of mana subsided, the same beat returned from somewhere afar.\n\nPerform rituals at an everflower of attunement level {0} or higher to trace the echo. (The requiem ritual lays things to rest and does not trace the echo.)</VV_Quest_EndingStageResonance>
 <VV_Quest_EndingStepEchoRitual>Trace the echo through everflower rituals ({0} / {1})</VV_Quest_EndingStepEchoRitual>
-<VV_Quest_EndingStepEchoReading>Read enough of the old fairy tale books (reduces required rituals by 1)</VV_Quest_EndingStepEchoReading>
+<VV_Quest_EndingStepEchoReading>Read enough of the old fairy tale books (reduces required rituals by 1 before the final lock-on)</VV_Quest_EndingStepEchoReading>
 <VV_Quest_EndingStageResonanceProbe>Alternatively, performing the emit manawave ritual at a level {0} everflower will pinpoint the source at once, but the fierce wave is certain to draw a swarm of titanic hornets.</VV_Quest_EndingStageResonanceProbe>
 <VV_Quest_EndingStageResonancePending>The echo's source is still too hazy to pinpoint. It will automatically attempt to lock on again over time without requiring another ritual.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>Travel to the location believed to hold the ancient ruins. If a royal vivi resonating with an everflower of attunement level {0} or higher visits the site, they may be able to discover something.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
@@ -137,11 +137,11 @@
 <VV_Quest_EndingStepAltar>Build the everflower altar</VV_Quest_EndingStepAltar>
 <VV_Quest_EndingStepEnshrine>Enshrine an everflower of attunement level {0} at the center of the altar</VV_Quest_EndingStepEnshrine>
 <VV_Quest_EndingStepAttendees>Have vivis available to attend the ritual on the altar's map ({0} / {1}, excluding resonator)</VV_Quest_EndingStepAttendees>
-<VV_Quest_EndingStageAltarWarning>Warning: Once the full bloom ritual begins, the resonator will enter full assimilation with the everflower and cannot act until condensation ends, while outlanders and swarms of titanic hornets will converge on the colony.</VV_Quest_EndingStageAltarWarning>
+<VV_Quest_EndingStageAltarWarning>Warning: Once the full bloom ritual begins, the resonator will enter full assimilation with the everflower and cannot act until condensation ends, while outsiders and swarms of titanic hornets will converge on the colony.</VV_Quest_EndingStageAltarWarning>
 <VV_Quest_EndingTruthLog>Left alone beneath the burning flower's shade, the old empress opened her circuits beyond their limit so as not to lose a single one of the children she had borne, and took the countless vivis beneath the shade into herself as little lights. But one soul could not bear that weight. Her attunement and her self collapsed, and the shade was left empty.\n\nThe little lights remembered her last kindness. They did not leave the twisted empress, staying by her side and wrapping around her through the long ages. Even after her monstrous shell fell, they gathered once more to shield her—until at last the bond came undone, the empress fell asleep, and the freed lights returned to rest within the everflower on the altar, waiting for the spring when they will wake again.</VV_Quest_EndingTruthLog>
 <VV_FairyTale1_Label>flowershade tales I</VV_FairyTale1_Label>
 <VV_FairyTale1_Title>Flowershade Tales I: The Spring That Never Wilted</VV_FairyTale1_Title>
-<VV_FairyTale1_Desc>Long, long ago, in the middle of a frozen field, a great golden flower bloomed all alone. Beneath the warm shade of its petals, countless nests gathered and made a little world of their own.\n\nThey were born with fragile wings, yet beneath the flower's shade no one ever learned how to wither. Forgetting whether cold winds blew outside, they all lived leaning on a spring that seemed as if it would last forever.</VV_FairyTale1_Desc>
+<VV_FairyTale1_Desc>Long, long ago, in the middle of a frozen field, a great golden flower bloomed all alone. Beneath the warm shade of its petals, countless nests gathered and made a little world of their own.\n\nThey were born with fragile wings, yet beneath the flower's shade no one ever learned how to wither. Forgetting whether cold winds blew outside, they all lived as though that spring would last forever.</VV_FairyTale1_Desc>
 <VV_FairyTale2_Label>flowershade tales II</VV_FairyTale2_Label>
 <VV_FairyTale2_Title>Flowershade Tales II: Mother of All Nests</VV_FairyTale2_Title>
 <VV_FairyTale2_Desc>High upon a dais at the heart of the flower's shade lived a gentle soul who wore a radiant crown. She watched over every nest, great and small, with tender eyes, and everyone followed her, calling her the mother of all nests.\n\nBy day she came down from the dais to stroke the fragile wings, and by night she stayed alone upon it, gazing out at the dark horizon beyond the nest. Thanks to the mother keeping watch all through the night, the children could fall fast asleep without a single worry.</VV_FairyTale2_Desc>
@@ -182,6 +182,6 @@
 <VV_FailReason_CoreAlreadyDecoded>the circuit has already been decoded</VV_FailReason_CoreAlreadyDecoded>
 <VV_Ritual_EchoHint>Completing this ritual advances the hidden mana echo by one step ({0} / {1}).</VV_Ritual_EchoHint>
 <VV_Ritual_EchoProbeWarning>Warning: Unleashing a manawave now will pinpoint the echo's source at once, but a swarm of titanic hornets is certain to converge on the colony.</VV_Ritual_EchoProbeWarning>
-<VV_Ritual_EchoProbePeaceful>Unleashing a manawave now will pinpoint the echo's source at once.</VV_Ritual_EchoProbePeaceful>
+<VV_Ritual_EchoProbePeaceful>Performing the emit manawave ritual will pinpoint the echo's source at once.</VV_Ritual_EchoProbePeaceful>
 <VV_Ritual_EchoRequiemExcluded>The requiem's quieting wave lays things to rest and does not trace the hidden mana echo.</VV_Ritual_EchoRequiemExcluded>
 </LanguageData>

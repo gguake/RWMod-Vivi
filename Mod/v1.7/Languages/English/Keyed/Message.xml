@@ -20,7 +20,7 @@
 <VV_Message_EverflowerAltarRequiresLevel>Only an everflower of attunement level {LEVEL} or higher can be enshrined on the altar.</VV_Message_EverflowerAltarRequiresLevel>
 <VV_Message_AnchorEverflowerLeftAltar>The altar is gone, and the everflower has teleported off it.</VV_Message_AnchorEverflowerLeftAltar>
 <VV_Message_ApocryphaChannelInterrupted>The empress's usurpation of the everflower was interrupted.</VV_Message_ApocryphaChannelInterrupted>
-<VV_Message_ApocryphaEmbraceInterrupted>The empress's resurrection embrace was interrupted.</VV_Message_ApocryphaEmbraceInterrupted>
+<VV_Message_ApocryphaEmbraceInterrupted>The empress's salvation was interrupted.</VV_Message_ApocryphaEmbraceInterrupted>
 <VV_Message_ApocryphaEscapedRoofCollapse>The empress teleported away from a roof collapse.</VV_Message_ApocryphaEscapedRoofCollapse>
 <VV_Message_ApocryphaShieldBroken>The empress's fairy veil has scattered, briefly stunning her as fairy blooms sprout nearby.</VV_Message_ApocryphaShieldBroken>
 <VV_Message_ApocryphaShieldRestored>The fairy vivis have gathered once more, restoring the empress's fairy veil.</VV_Message_ApocryphaShieldRestored>
@@ -60,7 +60,7 @@
 
 <VV_Message_EndingEcho1>After the everflower's wave died down, {PAWN_labelShort} sensed the same faint beat returning from afar.</VV_Message_EndingEcho1>
 <VV_Message_EndingEcho2>The returning mana echo grew clearer. {PAWN_labelShort} sensed that one more resonance would lock onto its source.</VV_Message_EndingEcho2>
-<VV_Message_EndingEchoReading>After reading through the old fairy tales, the lingering cadence of the final chapter settled clearly in the colony's mind, bringing the hidden echo one step closer.</VV_Message_EndingEchoReading>
+<VV_Message_EndingEchoReading>After reading through the old fairy tales, the lingering cadence of the final chapter made the returning echo easier to recognize, bringing it one step closer.</VV_Message_EndingEchoReading>
 <VV_Message_EndingEchoRevealPending>The echo's source is still too hazy to pinpoint. Another attempt to lock onto it will occur automatically soon.</VV_Message_EndingEchoRevealPending>
 <VV_Message_EnshrinedTrembling>The petals of the everflower atop the altar are trembling faintly. More vivis are needed to stand with it ({0}/{1}).</VV_Message_EnshrinedTrembling>
 <VV_Message_EnshrinedSettled>The trembling of the everflower atop the altar has settled. Enough vivis are gathered to stand together ({0}/{1}).</VV_Message_EnshrinedSettled>

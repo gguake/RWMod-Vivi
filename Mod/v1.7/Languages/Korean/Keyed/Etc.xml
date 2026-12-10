@@ -115,12 +115,12 @@
 <VV_Speech_AsphodelDeath>……무게가…… 꽃으로…… 이 그늘 안이라면…… 내 아이들은, 이제……</VV_Speech_AsphodelDeath>
 <VV_Speech_AsphodelGuardFlower>……내 꽃을…… 지켜야만……</VV_Speech_AsphodelGuardFlower>
 <VV_Quest_EndingName>만개하는 여명</VV_Quest_EndingName>
-<VV_Quest_EndingDesc>비비 연방이 영원꽃과 공명하는 새 둥지에 오랜 관례에 따라 옛 동화책을 보내오기 시작했습니다.\n\n먼 옛날의 전설처럼 영원꽃이 완전히 만개하는 모습을 볼 수 있을지는 당신에게 달려있습니다.</VV_Quest_EndingDesc>
+<VV_Quest_EndingDesc>비비 연방이 영원꽃과 공명하는 새 둥지에 오랜 관례에 따라 옛 동화책을 보내오기 시작했습니다.\n\n먼 옛날의 전설처럼 영원꽃이 완전히 만개하는 모습을 볼 수 있을지는 당신에게 달려 있습니다.</VV_Quest_EndingDesc>
 <VV_Quest_EndingStageTales>영원꽃이 충분히 조율된 상태에서 영원꽃 조율 의식을 치르면 비비 연방이 그 파동을 감지해 동화책을 한 권씩 보내옵니다.\n\n받은 동화책: {0} / {1}권</VV_Quest_EndingStageTales>
 <VV_Quest_EndingStageInquiry>옛 동화책을 모두 받았습니다. 통신기로 비비 연방에 연락해 동화책과 영원꽃에 얽힌 관례에 대해 물어보십시오.</VV_Quest_EndingStageInquiry>
 <VV_Quest_EndingStageResonance>비비 연방에서도 세 관례의 본래 까닭은 알지 못했지만, 큰 파동이 잦아든 뒤 같은 박자가 어딘가에서 되돌아왔다는 옛 일지 기록을 들었습니다.\n\n조율 {0}단계 이상의 영원꽃으로 의식을 치르며 잔향을 좇으십시오. (진혼 의식은 재우는 파동이라 잔향을 좇지 않습니다.)</VV_Quest_EndingStageResonance>
 <VV_Quest_EndingStepEchoRitual>영원꽃 의식으로 잔향 좇기 ({0} / {1})</VV_Quest_EndingStepEchoRitual>
-<VV_Quest_EndingStepEchoReading>옛 동화책을 충분히 읽기 (필요 의식 1회 단축)</VV_Quest_EndingStepEchoReading>
+<VV_Quest_EndingStepEchoReading>옛 동화책을 충분히 읽기 (마지막 포착 전, 필요 의식 1회 단축)</VV_Quest_EndingStepEchoReading>
 <VV_Quest_EndingStageResonanceProbe>또는 조율 {0}단계 영원꽃에서 마나 파동 방출 의식을 치르면 단번에 근원을 포착할 수 있지만, 강한 파동에 이끌린 거대 말벌 무리가 반드시 몰려옵니다.</VV_Quest_EndingStageResonanceProbe>
 <VV_Quest_EndingStageResonancePending>잔향의 근원이 아직 흐릿해 위치를 확정하지 못했습니다. 추가 의식 없이도 시간이 지나면 자동으로 다시 포착합니다.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>고대 유적이 있는 것으로 추정되는 위치를 찾아가십시오. 조율 {0}단계 이상의 영원꽃과 공명 중인 로열 비비가 찾아가면 무언가를 발견할 수 있을지도 모릅니다.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
@@ -181,6 +181,6 @@
 <VV_FailReason_CoreAlreadyDecoded>이미 회로를 해독했습니다</VV_FailReason_CoreAlreadyDecoded>
 <VV_Ritual_EchoHint>이 의식을 마치면 숨겨진 마나 잔향을 한 단계 더 좇습니다 ({0} / {1}).</VV_Ritual_EchoHint>
 <VV_Ritual_EchoProbeWarning>경고: 지금 마나 파동을 방출하면 단번에 잔향의 근원을 포착하지만, 거대 말벌 무리가 반드시 정착지로 몰려옵니다.</VV_Ritual_EchoProbeWarning>
-<VV_Ritual_EchoProbePeaceful>지금 마나 파동을 방출하면 단번에 잔향의 근원을 포착할 수 있습니다.</VV_Ritual_EchoProbePeaceful>
+<VV_Ritual_EchoProbePeaceful>마나 파동 방출 의식을 치르면 단번에 잔향의 근원을 포착할 수 있습니다.</VV_Ritual_EchoProbePeaceful>
 <VV_Ritual_EchoRequiemExcluded>진혼의 파동은 재우는 힘이라 숨겨진 마나 잔향을 좇지 않습니다.</VV_Ritual_EchoRequiemExcluded>
 </LanguageData>
