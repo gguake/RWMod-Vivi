@@ -126,7 +126,7 @@
 <VV_Quest_EndingStageResonancePending>The echo's source is still too faint to pinpoint.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>Travel to the location believed to hold the ancient ruins. If a royal vivi resonating with an everflower of attunement level {0} or higher visits the site, they may be able to discover something.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
 <VV_Quest_EndingStageRuinsExtract>Extract the vivi archotech core from the central altar.</VV_Quest_EndingStageRuinsExtract>
-<VV_Quest_EndingStageRuinsDecode>Place the core from the ruins on the ground, then select a vivi and right-click it to decode the circuit on its underside.</VV_Quest_EndingStageRuinsDecode>
+<VV_Quest_EndingStageRuinsDecode>Decode the circuit on the vivi archotech core recovered from the ruins.</VV_Quest_EndingStageRuinsDecode>
 <VV_Quest_EndingStageAltar>Build an everflower altar with the decoded vivi archotech core, enshrine an everflower of attunement level {0} or higher, and perform the full bloom ritual.</VV_Quest_EndingStageAltar>
 <VV_Quest_EndingStageAltarCoreLost>If you have lost both the core and the altar, you can contact the vivi federation via comms console to request recovery of the lost core.</VV_Quest_EndingStageAltarCoreLost>
 <VV_Quest_EndingStageBloom>The everflower is condensing mana to come into full bloom.\n\nDefend the altar until condensation is complete, then perform the coronation. If the altar or everflower is lost, the full bloom ritual is interrupted.</VV_Quest_EndingStageBloom>
@@ -136,8 +136,8 @@
 <VV_Quest_EndingStageHostile>You are hostile to the vivi federation.</VV_Quest_EndingStageHostile>
 <VV_Quest_EndingStepAltar>Build the everflower altar</VV_Quest_EndingStepAltar>
 <VV_Quest_EndingStepEnshrine>Enshrine an everflower of attunement level {0} at the center of the altar</VV_Quest_EndingStepEnshrine>
-<VV_Quest_EndingStepAttendees>Gather vivis able to join the ritual on the altar's map ({0} / {1}, excluding resonator)</VV_Quest_EndingStepAttendees>
-<VV_Quest_EndingStageAltarWarning>Warning: Once the full bloom ritual begins, the resonator will enter full assimilation with the everflower and cannot act until condensation ends, while outsiders and swarms of titanic hornets will converge on the colony.</VV_Quest_EndingStageAltarWarning>
+<VV_Quest_EndingStepAttendees>Vivis available for the ritual ({0} / {1}, excluding resonator)</VV_Quest_EndingStepAttendees>
+<VV_Quest_EndingStageAltarWarning>Warning: Once the full bloom ritual begins, the resonator cannot act until blooming finishes, and enemies drawn by the powerful wave will converge on the colony.</VV_Quest_EndingStageAltarWarning>
 <VV_Quest_EndingTruthLog>As the sole queen of the old empire, the empress guarded the flower's shade alone for long ages, watching over her brief-lived children. When outsiders brought flame and toxin to the sanctum and the empire splintered, she pressed seeds into her children's arms and sent them away to keep the spark of the nests alive, staying behind beside the burning flower. Even as the everflower withered in the flames and the weight of countless bonds came crashing back onto her alone, she opened her circuits beyond their limit so as not to lose a single remaining child, taking them into herself as little lights. Unable to bear that weight with one soul alone, her attunement and her self collapsed, and the shade was left empty.\n\nThe little lights remembered her last kindness. They did not leave the twisted empress, staying by her side and wrapping around her through the long ages. Even after her monstrous shell fell, they gathered once more to shield her—until at last the bond came undone, the empress fell asleep, and the freed lights returned to rest within the everflower on the altar, waiting for the spring when they will wake again.</VV_Quest_EndingTruthLog>
 <VV_FairyTale1_Label>flowershade tales I</VV_FairyTale1_Label>
 <VV_FairyTale1_Title>Flowershade Tales I: The Spring That Never Wilted</VV_FairyTale1_Title>
@@ -180,7 +180,7 @@
 <VV_FailReason_RuinCoreExtracted>the core has already been extracted</VV_FailReason_RuinCoreExtracted>
 <VV_FailReason_RuinPuzzleSolved>the seal has already been lifted</VV_FailReason_RuinPuzzleSolved>
 <VV_FailReason_CoreAlreadyDecoded>the circuit has already been decoded</VV_FailReason_CoreAlreadyDecoded>
-<VV_Ritual_EchoHint>Completing this ritual brings the hidden mana echo one step closer.</VV_Ritual_EchoHint>
+<VV_Ritual_EchoHint>The wave of this ritual can help trace the hidden mana echo.</VV_Ritual_EchoHint>
 <VV_Ritual_EchoProbeWarning>Warning: Unleashing a manawave makes it easy to locate the source, though others may react to the wave as well.</VV_Ritual_EchoProbeWarning>
 <VV_Ritual_EchoProbePeaceful>Unleashing a manawave makes it easy to locate the source.</VV_Ritual_EchoProbePeaceful>
 <VV_Hediff_FairyBondShared>The fully bloomed everflower shares the weight of the bond.</VV_Hediff_FairyBondShared>

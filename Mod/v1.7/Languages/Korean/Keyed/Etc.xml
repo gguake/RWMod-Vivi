@@ -107,7 +107,7 @@
 <VV_Hediff_ApocryphaStuckNeedleTip>꽂힌 바늘: {0} / {1}\n받는 피해: {2}</VV_Hediff_ApocryphaStuckNeedleTip>
 <VV_Hediff_ApocryphaResolveTip>중첩: {0} / {1}\n바늘 피해량: +{2}\n바늘 조준 시간: -{3}</VV_Hediff_ApocryphaResolveTip>
 <VV_FloatMenu_ActivateApocryphaNeedle>고대 엘텍스 바늘 활성화</VV_FloatMenu_ActivateApocryphaNeedle>
-<VV_FailReason_ApocryphaNeedleDormant>아직 활성화 할 수 없음</VV_FailReason_ApocryphaNeedleDormant>
+<VV_FailReason_ApocryphaNeedleDormant>아직 활성화할 수 없음</VV_FailReason_ApocryphaNeedleDormant>
 <VV_TextMote_ApocryphaStunImmune>기절 면역</VV_TextMote_ApocryphaStunImmune>
 <VV_Speech_AsphodelRebirth1>……안 돼…… 혼자서는…… 그날처럼 무너져……</VV_Speech_AsphodelRebirth1>
 <VV_Speech_AsphodelRebirth2>……다치기 전에…… 전부…… 내 품으로……</VV_Speech_AsphodelRebirth2>
@@ -125,7 +125,7 @@
 <VV_Quest_EndingStageResonancePending>잔향의 근원이 아직 흐릿해 정확한 위치를 잡지 못했습니다.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>고대 유적이 있는 것으로 추정되는 위치를 찾아가십시오. 조율 {0}단계 이상의 영원꽃과 공명 중인 로열 비비가 찾아가면 무언가를 발견할 수 있을지도 모릅니다.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
 <VV_Quest_EndingStageRuinsExtract>중심 제단에서 비비 초월공학 코어를 꺼내십시오.</VV_Quest_EndingStageRuinsExtract>
-<VV_Quest_EndingStageRuinsDecode>유적에서 가져온 코어를 바닥에 내려놓은 뒤, 비비로 우클릭해 밑면의 회로를 해독하십시오.</VV_Quest_EndingStageRuinsDecode>
+<VV_Quest_EndingStageRuinsDecode>유적에서 가져온 비비 초월공학 코어의 회로를 해독하십시오.</VV_Quest_EndingStageRuinsDecode>
 <VV_Quest_EndingStageAltar>비비 초월공학 코어로 영원꽃 제단을 건설하고, 조율 {0}단계 이상의 영원꽃을 안치한 뒤 만개 의식을 치르십시오.</VV_Quest_EndingStageAltar>
 <VV_Quest_EndingStageAltarCoreLost>코어와 제단을 모두 잃었다면 통신기로 비비 연방에 연락해 분실물 회수를 의뢰할 수 있습니다.</VV_Quest_EndingStageAltarCoreLost>
 <VV_Quest_EndingStageBloom>영원꽃이 만개에 필요한 마나를 응축하고 있습니다.\n\n응축이 끝날 때까지 제단을 지킨 뒤 대관식을 치르십시오. 제단이나 영원꽃을 잃으면 만개 의식이 중단됩니다.</VV_Quest_EndingStageBloom>
@@ -135,8 +135,8 @@
 <VV_Quest_EndingStageHostile>비비 연방과 적대 중입니다.</VV_Quest_EndingStageHostile>
 <VV_Quest_EndingStepAltar>영원꽃 제단 건설</VV_Quest_EndingStepAltar>
 <VV_Quest_EndingStepEnshrine>조율 {0}단계 영원꽃을 제단 중앙에 안치</VV_Quest_EndingStepEnshrine>
-<VV_Quest_EndingStepAttendees>제단 지역에 의식에 참여할 비비 모으기 (공명자 제외 {0} / {1})</VV_Quest_EndingStepAttendees>
-<VV_Quest_EndingStageAltarWarning>경고: 만개 의식을 시작하면 공명자는 응축이 끝날 때까지 영원꽃과 완전히 동화되어 행동할 수 없으며, 파동에 이끌린 외지인과 거대 말벌 무리가 정착지로 몰려듭니다.</VV_Quest_EndingStageAltarWarning>
+<VV_Quest_EndingStepAttendees>의식에 참여할 비비 ({0} / {1}, 공명자 제외)</VV_Quest_EndingStepAttendees>
+<VV_Quest_EndingStageAltarWarning>주의: 만개 의식을 시작하면 개화가 끝날 때까지 공명자가 행동할 수 없으며, 강한 파동에 이끌린 적들이 정착지로 몰려들게 됩니다.</VV_Quest_EndingStageAltarWarning>
 <VV_Quest_EndingTruthLog>옛 제국의 유일한 여왕이었던 여제는 오랜 세월 홀로 꽃그늘을 지키며 짧은 생을 타고난 아이들을 보살펴 왔습니다. 그러나 외지인의 화염과 독이 성소까지 번지며 제국이 갈라지자, 그녀는 둥지의 불씨라도 지키려 아이들에게 씨앗을 쥐여 떠나보낸 뒤 홀로 불타는 꽃 곁에 남았습니다. 불길에 영원꽃이 시들며 수많은 결속의 무게가 자신에게 한꺼번에 쏟아지던 그날에도, 미처 피하지 못한 아이들을 단 한 명도 잃지 않으려 회로를 한계 너머까지 열어 작은 빛으로 품었습니다. 끝내 한 사람의 영혼으로 그 무게를 견디지 못해 조율과 자아는 무너졌고 꽃그늘 아래는 텅 비어 버렸습니다.\n\n마지막 다정함을 기억한 작은 빛들은 일그러진 여제를 떠나지 않고 긴 세월 곁을 지키며 그녀를 감싸 안아 왔습니다. 뒤틀린 껍질이 무너진 뒤에도 다시 모여들어 여제를 지켜 내던 빛들은, 마침내 결속이 풀리고 여제가 잠들자 제단의 영원꽃 품으로 돌아와 다시 깨어날 봄을 기다리고 있습니다.</VV_Quest_EndingTruthLog>
 <VV_FairyTale1_Label>꽃그늘 동화 1권</VV_FairyTale1_Label>
 <VV_FairyTale1_Title>꽃그늘 동화 1권: 시들지 않는 봄</VV_FairyTale1_Title>
@@ -179,7 +179,7 @@
 <VV_FailReason_RuinCoreExtracted>이미 코어를 꺼냈습니다</VV_FailReason_RuinCoreExtracted>
 <VV_FailReason_RuinPuzzleSolved>이미 봉인이 해제되었습니다</VV_FailReason_RuinPuzzleSolved>
 <VV_FailReason_CoreAlreadyDecoded>이미 회로를 해독했습니다</VV_FailReason_CoreAlreadyDecoded>
-<VV_Ritual_EchoHint>이 의식을 마치면 숨겨진 마나 잔향에 한 걸음 더 가까워집니다.</VV_Ritual_EchoHint>
+<VV_Ritual_EchoHint>의식의 파동으로 숨겨진 마나 잔향을 추적할 수 있습니다.</VV_Ritual_EchoHint>
 <VV_Ritual_EchoProbeWarning>경고: 마나 파동을 방출하면 쉽게 위치를 알 수 있지만, 다른 이들 또한 파동에 반응할 수 있습니다.</VV_Ritual_EchoProbeWarning>
 <VV_Ritual_EchoProbePeaceful>마나 파동을 방출하면 쉽게 위치를 알 수 있습니다.</VV_Ritual_EchoProbePeaceful>
 <VV_Hediff_FairyBondShared>만개한 영원꽃이 결속의 무게를 함께 나누고 있습니다.</VV_Hediff_FairyBondShared>

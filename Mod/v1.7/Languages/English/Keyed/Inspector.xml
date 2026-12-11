@@ -35,8 +35,8 @@
 <VV_Inspector_AltarHeldResonator>Assimilated resonator: {PAWN_labelShort}</VV_Inspector_AltarHeldResonator>
 <VV_Inspector_AltarNoEverflower>No everflower enshrined</VV_Inspector_AltarNoEverflower>
 <VV_Inspector_EverflowerEnshrined>Enshrined on the everflower altar</VV_Inspector_EverflowerEnshrined>
-<VV_Inspector_EnshrinedTrembling>Petals trembling faintly (vivis ready to stand together: {0}/{1})</VV_Inspector_EnshrinedTrembling>
-<VV_Inspector_EnshrinedSettled>Trembling has settled (vivis ready to stand together: {0}/{1})</VV_Inspector_EnshrinedSettled>
+<VV_Inspector_EnshrinedTrembling>Petals trembling (available vivis: {0} / {1})</VV_Inspector_EnshrinedTrembling>
+<VV_Inspector_EnshrinedSettled>Resonance steady (available vivis: {0} / {1})</VV_Inspector_EnshrinedSettled>
 <VV_Inspector_EverflowerAttunementLevelOnly>Attunement: Level {LEVEL}</VV_Inspector_EverflowerAttunementLevelOnly>
 <VV_Inspector_ApocryphaVitality>Vitality: {0} / {1}</VV_Inspector_ApocryphaVitality>
 <VV_Inspector_ApocryphaShield>Fairy veil: {0} / {1}</VV_Inspector_ApocryphaShield>

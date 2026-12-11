@@ -427,7 +427,7 @@ namespace VVRace
             var need = RitualOutcomeEffectWorker_GrandAttunement.MinViviParticipants;
             var settled = count >= need;
             var key = settled ? LocalizeString_Message.VV_Message_EnshrinedSettled : LocalizeString_Message.VV_Message_EnshrinedTrembling;
-            Messages.Message(key.Translate(count, need), flower, settled ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent);
+            Messages.Message(key.Translate(), flower, settled ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent);
         }
 
         public void BeginAssimilation(Pawn resonator, ArcanePlant_Everflower everflower)

@@ -59,9 +59,9 @@
 <VV_Message_RequiemResultNone>The requiem wave has passed across the area.</VV_Message_RequiemResultNone>
 
 <VV_Message_EndingEcho1>After the everflower's wave died down, {PAWN_labelShort} felt the same faint beat returning from far away.</VV_Message_EndingEcho1>
-<VV_Message_EndingEcho2>The returning mana echo has grown clearer. One more resonance should be enough for {PAWN_labelShort} to find its source.</VV_Message_EndingEcho2>
-<VV_Message_EndingEchoReading>After reading through the old fairy tales, the lingering cadence of the story feels clearer—bringing the hidden echo one step closer.</VV_Message_EndingEchoReading>
+<VV_Message_EndingEcho2>The returning mana echo has grown clearer. Before long, {PAWN_labelShort} should be able to find its source.</VV_Message_EndingEcho2>
+<VV_Message_EndingEchoReading>Reading through the old fairy tales revealed clues within the story. The hidden echo feels a little clearer now.</VV_Message_EndingEchoReading>
 <VV_Message_EndingEchoRevealPending>The echo's source is still too faint to pinpoint.</VV_Message_EndingEchoRevealPending>
-<VV_Message_EnshrinedTrembling>The petals of the everflower on the altar are trembling faintly. More vivis are needed to stand with it ({0}/{1}).</VV_Message_EnshrinedTrembling>
-<VV_Message_EnshrinedSettled>The everflower on the altar has stopped trembling. Enough vivis have gathered to stand together ({0}/{1}).</VV_Message_EnshrinedSettled>
+<VV_Message_EnshrinedTrembling>The petals of the everflower on the altar are trembling faintly. More vivis are needed to stand with it.</VV_Message_EnshrinedTrembling>
+<VV_Message_EnshrinedSettled>The everflower on the altar has stopped trembling. Enough vivis have gathered to stand together.</VV_Message_EnshrinedSettled>
 </LanguageData>

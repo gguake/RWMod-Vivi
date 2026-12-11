@@ -60,9 +60,9 @@
 <VV_Message_RequiemResultNone>진혼의 파동이 지역을 지나갔습니다.</VV_Message_RequiemResultNone>
 
 <VV_Message_EndingEcho1>영원꽃의 파동이 잦아든 뒤, {PAWN_labelShort}(은)는 멀리서 같은 박자가 희미하게 되돌아오는 것을 느꼈습니다.</VV_Message_EndingEcho1>
-<VV_Message_EndingEcho2>되돌아오는 마나의 잔향이 한층 또렷해졌습니다. 한 번만 더 공명하면 {PAWN_labelShort}(이)가 그 위치를 찾아낼 수 있을 것 같습니다.</VV_Message_EndingEcho2>
-<VV_Message_EndingEchoReading>옛 동화책을 곱씹어 읽는 사이, 이야기가 남긴 여운이 한층 또렷해졌습니다. 숨겨진 잔향에 한 걸음 더 가까워졌습니다.</VV_Message_EndingEchoReading>
+<VV_Message_EndingEcho2>되돌아오는 마나의 잔향이 한층 또렷해졌습니다. 머지않아 {PAWN_labelShort}(이)가 그 위치를 찾아낼 수 있을 것 같습니다.</VV_Message_EndingEcho2>
+<VV_Message_EndingEchoReading>옛 동화책을 읽으며 이야기에 담긴 단서를 파악했습니다. 숨겨진 잔향이 조금 더 또렷하게 느껴집니다.</VV_Message_EndingEchoReading>
 <VV_Message_EndingEchoRevealPending>잔향의 근원이 아직 흐릿해 위치를 잡지 못했습니다.</VV_Message_EndingEchoRevealPending>
-<VV_Message_EnshrinedTrembling>제단 위 영원꽃의 꽃잎이 가늘게 떨리고 있습니다. 함께 설 비비가 더 필요합니다 ({0}/{1}).</VV_Message_EnshrinedTrembling>
-<VV_Message_EnshrinedSettled>제단 위 영원꽃의 떨림이 잦아들었습니다. 함께 설 비비가 충분히 모였습니다 ({0}/{1}).</VV_Message_EnshrinedSettled>
+<VV_Message_EnshrinedTrembling>제단 위 영원꽃의 꽃잎이 가늘게 떨리고 있습니다. 함께할 비비가 더 필요합니다.</VV_Message_EnshrinedTrembling>
+<VV_Message_EnshrinedSettled>제단 위 영원꽃의 떨림이 잦아들었습니다. 함께할 비비가 충분히 모였습니다.</VV_Message_EnshrinedSettled>
 </LanguageData>
