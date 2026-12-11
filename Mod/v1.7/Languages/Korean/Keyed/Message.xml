@@ -42,7 +42,7 @@
 <VV_Message_AssimilationBegan>{PAWN_labelShort}(이)가 영원꽃과 완전히 동화되어 공중으로 떠올랐습니다.</VV_Message_AssimilationBegan>
 <VV_Message_AssimilationReleased>영원꽃과의 완전 동화가 풀려 {PAWN_labelShort}(이)가 땅으로 내려왔습니다.</VV_Message_AssimilationReleased>
 <VV_Message_AssimilationBrokenRitual>{PAWN_labelShort}(이)가 쓰러져 영원꽃과의 동화가 끊어졌습니다. 만개 의식이 취소되었습니다.</VV_Message_AssimilationBrokenRitual>
-<VV_Message_RuinCoreExtracted>{PAWN_labelShort}(이)가 중심 제단에서 호박핵을 꺼냈습니다.</VV_Message_RuinCoreExtracted>
+<VV_Message_RuinCoreExtracted>{PAWN_labelShort}(이)가 중심 제단에서 코어를 꺼냈습니다.</VV_Message_RuinCoreExtracted>
 <VV_Message_RuinZoneUnsealed>공간 왜곡이 걷히며 안쪽 구역의 봉인이 풀렸습니다.</VV_Message_RuinZoneUnsealed>
 <VV_Message_RuinPathGuideSpawned>부서진 멸망꽃에서 피어오른 잔향이 흐릅니다.</VV_Message_RuinPathGuideSpawned>
 <VV_Message_RuinTrialTriggered>그릇된 길을 밟아 멸망꽃의 잔향이 퍼집니다...</VV_Message_RuinTrialTriggered>
@@ -59,10 +59,10 @@
 <VV_Message_RequiemResult>진혼의 파동이 지나가며 방치된 시체 {COUNT}구를 소멸시켰습니다.</VV_Message_RequiemResult>
 <VV_Message_RequiemResultNone>진혼의 파동이 지역을 지나갔습니다.</VV_Message_RequiemResultNone>
 
-<VV_Message_EndingEcho1>영원꽃의 파동이 잦아든 뒤, {PAWN_labelShort}(은)는 어딘가에서 희미하게 되돌아오는 같은 박자를 느꼈습니다.</VV_Message_EndingEcho1>
-<VV_Message_EndingEcho2>되돌아오는 마나의 잔향이 한층 또렷해졌습니다. {PAWN_labelShort}(은)는 한 번 더 공명하면 그 근원을 잡아낼 수 있을 것 같다고 느꼈습니다.</VV_Message_EndingEcho2>
-<VV_Message_EndingEchoReading>옛 동화책을 충분히 읽으며 마지막 장의 여운이 또렷해졌습니다. 숨겨진 잔향에 한 걸음 더 가까워졌습니다.</VV_Message_EndingEchoReading>
-<VV_Message_EndingEchoRevealPending>잔향의 근원이 아직 흐릿해 위치를 확정하지 못했습니다. 곧 다시 포착을 시도합니다.</VV_Message_EndingEchoRevealPending>
+<VV_Message_EndingEcho1>영원꽃의 파동이 잦아든 뒤, {PAWN_labelShort}(은)는 멀리서 같은 박자가 희미하게 되돌아오는 것을 느꼈습니다.</VV_Message_EndingEcho1>
+<VV_Message_EndingEcho2>되돌아오는 마나의 잔향이 한층 또렷해졌습니다. 한 번만 더 공명하면 {PAWN_labelShort}(이)가 그 위치를 찾아낼 수 있을 것 같습니다.</VV_Message_EndingEcho2>
+<VV_Message_EndingEchoReading>옛 동화책을 곱씹어 읽는 사이, 이야기가 남긴 여운이 한층 또렷해졌습니다. 숨겨진 잔향에 한 걸음 더 가까워졌습니다.</VV_Message_EndingEchoReading>
+<VV_Message_EndingEchoRevealPending>잔향의 근원이 아직 흐릿해 위치를 잡지 못했습니다. 잠시 뒤 자동으로 다시 확인합니다.</VV_Message_EndingEchoRevealPending>
 <VV_Message_EnshrinedTrembling>제단 위 영원꽃의 꽃잎이 가늘게 떨리고 있습니다. 함께 설 비비가 더 필요합니다 ({0}/{1}).</VV_Message_EnshrinedTrembling>
-<VV_Message_EnshrinedSettled>제단 위 영원꽃의 떨림이 잦아들었습니다. 함께 설 비비들이 충분히 모여 있습니다 ({0}/{1}).</VV_Message_EnshrinedSettled>
+<VV_Message_EnshrinedSettled>제단 위 영원꽃의 떨림이 잦아들었습니다. 함께 설 비비가 충분히 모였습니다 ({0}/{1}).</VV_Message_EnshrinedSettled>
 </LanguageData>

@@ -4,7 +4,7 @@
   <PreceptDef ParentName="VV_EverflowerRitualPreceptBase">
     <defName>VV_Requiem</defName>
     <label>requiem ritual</label>
-    <description>Emits a serene wave from the everflower that dissolves all corpses in the area. Colonist corpses are unaffected. Because its quiet wave lays things to rest, it cannot be used to trace distant resonance echoes.</description>
+    <description>Emits a serene wave from the everflower that dissolves all corpses in the area. Colonist corpses are unaffected. Because it stills the mana instead of sending it outward, it cannot be used to trace distant echoes.</description>
     <ritualPatternBase>VV_Requiem</ritualPatternBase>
     <iconPath>UI/Commands/VV_Requiem</iconPath>
     <displayOrderInImpact>992</displayOrderInImpact>

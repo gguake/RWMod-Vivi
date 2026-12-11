@@ -4,7 +4,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>VV_EverflowerAltar</defName>
     <label>everflower altar</label>
-    <description>An altar restored from the mana circuits of an ancient amber core. It gathers mana from deep within the earth to help the everflower come into full bloom.\n\nAn everflower of attunement level 4 or higher can be enshrined here. While the everflower is blooming or a ritual is underway, space around it is isolated so the altar cannot be damaged or deconstructed, and the everflower cannot be moved.</description>
+    <description>An altar restored from the mana circuits etched into a vivi archotech core. It gathers mana from deep within the earth to help the everflower come into full bloom.\n\nAn everflower of attunement level 4 or higher can be enshrined here. While the everflower is blooming or a ritual is underway, space around it is isolated so the altar cannot be damaged or deconstructed, and the everflower cannot be moved.</description>
     <descriptionHyperlinks>
       <ThingDef>VV_Everflower</ThingDef>
       <ThingDef>VV_AncientAmberCore</ThingDef>
@@ -72,11 +72,11 @@
     <designationCategory>VV_Bulidings</designationCategory>
   </ThingDef>
 
-  <!-- 옛 제단의 호박핵 -->
+  <!-- 비비 초월공학 코어 -->
   <ThingDef ParentName="ResourceBase">
     <defName>VV_AncientAmberCore</defName>
-    <label>ancient amber core</label>
-    <description>An amber-hued core once set into the everflower altar of the old vivi empire. Though its inner workings are unknown and thought to be of archotech origin, it draws mana from deep within the earth on its own. Six fine lines are etched across its underside.</description>
+    <label>vivi archotech core</label>
+    <description>A peculiar core once used in the everflower altar of the old vivi empire. Though its workings are unknown, it seems to draw mana from deep within the earth on its own. A fine hexagonal pattern is etched across its underside.</description>
     <descriptionHyperlinks>
       <ThingDef>VV_EverflowerAltar</ThingDef>
     </descriptionHyperlinks>

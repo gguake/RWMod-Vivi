@@ -3,7 +3,7 @@
   <PreceptDef ParentName="VV_EverflowerRitualPreceptBase">
     <defName>VV_Manawave</defName>
     <label>emit manawave ritual</label>
-    <description>Instantly unleashes a massive wave of mana over a wide area, briefly stunning all hostile creatures and leaving behind a vast amount of environment mana. The mana wave may also draw the attention of hostile entities nearby.\n\nWhile tracking a distant resonance echo, this wave reaches straight to its source in a single cast—and draws a swarm of titanic hornets.</description>
+    <description>Instantly unleashes a massive wave of mana over a wide area, briefly stunning all hostile creatures and leaving behind a vast amount of environment mana. The mana wave may also draw the attention of hostile entities nearby.\n\nWhile searching for a distant echo, a single cast reveals its location at once, though the fierce wave draws a swarm of titanic hornets.</description>
     <ritualPatternBase>VV_Manawave</ritualPatternBase>
     <iconPath>UI/Commands/VV_Manawave</iconPath>
     <displayOrderInImpact>996</displayOrderInImpact>
