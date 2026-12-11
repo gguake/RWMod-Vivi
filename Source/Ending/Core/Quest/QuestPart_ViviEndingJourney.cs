@@ -108,7 +108,7 @@ namespace VVRace
                     }
                     else
                     {
-                        sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageResonanceProbe.Translate(ViviAncientRuins.RequiredAttunementLevel).Resolve());
+                        sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageResonanceProbe.Translate().Resolve());
                     }
                     break;
 

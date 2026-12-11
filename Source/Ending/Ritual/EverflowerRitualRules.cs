@@ -11,7 +11,8 @@ namespace VVRace
 
         public static bool IsEchoEligible(PreceptDef def) =>
             def == VVPreceptDefOf.VV_Attunement || def == VVPreceptDefOf.VV_ChangeWeatherRitual
-            || def == VVPreceptDefOf.VV_Fairyfication || def == VVPreceptDefOf.VV_Defairyfication;
+            || def == VVPreceptDefOf.VV_Fairyfication || def == VVPreceptDefOf.VV_Defairyfication
+            || def == VVPreceptDefOf.VV_Requiem;
 
         public static string GetProbeWarning()
         {
@@ -37,10 +38,8 @@ namespace VVRace
             if (flower != null && !ending.Ruins.CanFlowerAdvanceEcho(flower)) { return null; }
 
             if (ritual.def == VVPreceptDefOf.VV_Manawave) { return GetProbeWarning(); }
-            if (ritual.def == VVPreceptDefOf.VV_Requiem) { return LocalizeString_Etc.VV_Ritual_EchoRequiemExcluded.Translate(); }
 
-            return IsEchoEligible(ritual.def) ? LocalizeString_Etc.VV_Ritual_EchoHint
-                .Translate(ending.Ruins.EchoSteps, ViviAncientRuins.RequiredEchoSteps).Resolve() : null;
+            return IsEchoEligible(ritual.def) ? LocalizeString_Etc.VV_Ritual_EchoHint.Translate().Resolve() : null;
         }
 
         public static bool IsBlockedByEnding(ArcanePlant_Everflower everflower)

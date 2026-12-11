@@ -119,11 +119,11 @@
 <VV_Quest_EndingDesc>By long-standing custom, the vivi federation has begun sending old fairy tale books to the new nest that resonates with an everflower.\n\nWhether you will witness the everflower come into full bloom as in legends of old depends on you.</VV_Quest_EndingDesc>
 <VV_Quest_EndingStageTales>When you perform the everflower attunement ritual while the everflower is sufficiently attuned, the vivi federation senses the wave and sends one volume of a fairy tale book.\n\nBooks received: {0} / {1}</VV_Quest_EndingStageTales>
 <VV_Quest_EndingStageInquiry>All the old fairy tale books have arrived. Contact the vivi federation via comms console to ask about the custom surrounding the fairy tale books and the everflower.</VV_Quest_EndingStageInquiry>
-<VV_Quest_EndingStageResonance>The vivi federation did not know the original meaning of the three customs either, but they shared an old record telling how, after a great wave of mana died down, the same beat returned from afar.\n\nPerform rituals at an everflower of attunement level {0} or higher to follow the returning echo. The requiem ritual stills the mana instead, so no echo answers it.</VV_Quest_EndingStageResonance>
-<VV_Quest_EndingStepEchoRitual>Follow the echo with everflower rituals ({0} / {1})</VV_Quest_EndingStepEchoRitual>
-<VV_Quest_EndingStepEchoReading>Read enough of the old fairy tale books (1 fewer ritual needed before the final step)</VV_Quest_EndingStepEchoReading>
-<VV_Quest_EndingStageResonanceProbe>Alternatively, performing the emit manawave ritual at a level {0} everflower will reveal the source at once, though the fierce wave is sure to draw a swarm of titanic hornets.</VV_Quest_EndingStageResonanceProbe>
-<VV_Quest_EndingStageResonancePending>The echo's source is still too faint to pinpoint. It will settle into view on its own shortly without needing another ritual.</VV_Quest_EndingStageResonancePending>
+<VV_Quest_EndingStageResonance>The vivi federation did not know the original meaning of the three customs either, but they shared an old record telling how, after a great wave of mana died down, the same beat returned from afar.\n\nPerform rituals at an everflower of attunement level {0} or higher to follow the returning echo.</VV_Quest_EndingStageResonance>
+<VV_Quest_EndingStepEchoRitual>Trace the echo through everflower rituals</VV_Quest_EndingStepEchoRitual>
+<VV_Quest_EndingStepEchoReading>Find clues in the fairy tale books</VV_Quest_EndingStepEchoReading>
+<VV_Quest_EndingStageResonanceProbe>Unleashing a manawave makes it easy to locate the source, though others may react to the wave as well.</VV_Quest_EndingStageResonanceProbe>
+<VV_Quest_EndingStageResonancePending>The echo's source is still too faint to pinpoint.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>Travel to the location believed to hold the ancient ruins. If a royal vivi resonating with an everflower of attunement level {0} or higher visits the site, they may be able to discover something.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
 <VV_Quest_EndingStageRuinsExtract>Extract the vivi archotech core from the central altar.</VV_Quest_EndingStageRuinsExtract>
 <VV_Quest_EndingStageRuinsDecode>Place the core from the ruins on the ground, then select a vivi and right-click it to decode the circuit on its underside.</VV_Quest_EndingStageRuinsDecode>
@@ -180,8 +180,7 @@
 <VV_FailReason_RuinCoreExtracted>the core has already been extracted</VV_FailReason_RuinCoreExtracted>
 <VV_FailReason_RuinPuzzleSolved>the seal has already been lifted</VV_FailReason_RuinPuzzleSolved>
 <VV_FailReason_CoreAlreadyDecoded>the circuit has already been decoded</VV_FailReason_CoreAlreadyDecoded>
-<VV_Ritual_EchoHint>Completing this ritual brings the hidden mana echo one step closer ({0} / {1}).</VV_Ritual_EchoHint>
-<VV_Ritual_EchoProbeWarning>Warning: Unleashing a manawave now will reveal the echo's source at once, but a swarm of titanic hornets is sure to descend on the colony.</VV_Ritual_EchoProbeWarning>
-<VV_Ritual_EchoProbePeaceful>Performing the emit manawave ritual will reveal the echo's source at once.</VV_Ritual_EchoProbePeaceful>
-<VV_Ritual_EchoRequiemExcluded>The requiem ritual stills the mana rather than sending it out, so no hidden echo answers it.</VV_Ritual_EchoRequiemExcluded>
+<VV_Ritual_EchoHint>Completing this ritual brings the hidden mana echo one step closer.</VV_Ritual_EchoHint>
+<VV_Ritual_EchoProbeWarning>Warning: Unleashing a manawave makes it easy to locate the source, though others may react to the wave as well.</VV_Ritual_EchoProbeWarning>
+<VV_Ritual_EchoProbePeaceful>Unleashing a manawave makes it easy to locate the source.</VV_Ritual_EchoProbePeaceful>
 </LanguageData>

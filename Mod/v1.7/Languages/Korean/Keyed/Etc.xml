@@ -118,11 +118,11 @@
 <VV_Quest_EndingDesc>비비 연방이 영원꽃과 공명하는 새 둥지에 오랜 관례에 따라 옛 동화책을 보내오기 시작했습니다.\n\n먼 옛날의 전설처럼 영원꽃이 완전히 만개하는 모습을 볼 수 있을지는 당신에게 달려 있습니다.</VV_Quest_EndingDesc>
 <VV_Quest_EndingStageTales>영원꽃이 충분히 조율된 상태에서 영원꽃 조율 의식을 치르면 비비 연방이 그 파동을 감지해 동화책을 한 권씩 보내옵니다.\n\n받은 동화책: {0} / {1}권</VV_Quest_EndingStageTales>
 <VV_Quest_EndingStageInquiry>옛 동화책을 모두 받았습니다. 통신기로 비비 연방에 연락해 동화책과 영원꽃에 얽힌 관례에 대해 물어보십시오.</VV_Quest_EndingStageInquiry>
-<VV_Quest_EndingStageResonance>비비 연방에서도 세 관례의 본래 까닭은 알지 못했지만, 큰 마나 파동이 잦아든 뒤 멀리서 같은 박자가 되돌아왔다는 옛 기록을 들었습니다.\n\n조율 {0}단계 이상의 영원꽃으로 의식을 치르며 되돌아오는 잔향을 따라가 보십시오. 진혼 의식은 파동을 가라앉히는 의식이라 잔향이 되돌아오지 않습니다.</VV_Quest_EndingStageResonance>
-<VV_Quest_EndingStepEchoRitual>영원꽃 의식으로 잔향 따라가기 ({0} / {1})</VV_Quest_EndingStepEchoRitual>
-<VV_Quest_EndingStepEchoReading>옛 동화책을 충분히 읽기 (필요 의식 1회 감소, 마지막 단계 제외)</VV_Quest_EndingStepEchoReading>
-<VV_Quest_EndingStageResonanceProbe>조율 {0}단계 영원꽃에서 마나 파동 방출 의식을 치르면 단번에 위치를 알아낼 수도 있지만, 강한 파동에 이끌린 거대 말벌 무리가 반드시 몰려옵니다.</VV_Quest_EndingStageResonanceProbe>
-<VV_Quest_EndingStageResonancePending>잔향의 근원이 아직 흐릿해 정확한 위치를 잡지 못했습니다. 의식을 다시 치르지 않아도 잠시 뒤 자동으로 다시 확인합니다.</VV_Quest_EndingStageResonancePending>
+<VV_Quest_EndingStageResonance>비비 연방에서도 세 관례의 본래 까닭은 알지 못했지만, 큰 마나 파동이 잦아든 뒤 멀리서 같은 박자가 되돌아왔다는 옛 기록을 들었습니다.\n\n조율 {0}단계 이상의 영원꽃으로 의식을 치르며 되돌아오는 잔향을 따라가 보십시오.</VV_Quest_EndingStageResonance>
+<VV_Quest_EndingStepEchoRitual>영원꽃 의식으로 잔향 추적</VV_Quest_EndingStepEchoRitual>
+<VV_Quest_EndingStepEchoReading>동화책에서 단서 파악</VV_Quest_EndingStepEchoReading>
+<VV_Quest_EndingStageResonanceProbe>마나 파동을 방출하면 쉽게 위치를 알 수 있지만, 다른 이들 또한 파동에 반응할 수 있습니다.</VV_Quest_EndingStageResonanceProbe>
+<VV_Quest_EndingStageResonancePending>잔향의 근원이 아직 흐릿해 정확한 위치를 잡지 못했습니다.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>고대 유적이 있는 것으로 추정되는 위치를 찾아가십시오. 조율 {0}단계 이상의 영원꽃과 공명 중인 로열 비비가 찾아가면 무언가를 발견할 수 있을지도 모릅니다.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
 <VV_Quest_EndingStageRuinsExtract>중심 제단에서 비비 초월공학 코어를 꺼내십시오.</VV_Quest_EndingStageRuinsExtract>
 <VV_Quest_EndingStageRuinsDecode>유적에서 가져온 코어를 바닥에 내려놓은 뒤, 비비로 우클릭해 밑면의 회로를 해독하십시오.</VV_Quest_EndingStageRuinsDecode>
@@ -179,8 +179,7 @@
 <VV_FailReason_RuinCoreExtracted>이미 코어를 꺼냈습니다</VV_FailReason_RuinCoreExtracted>
 <VV_FailReason_RuinPuzzleSolved>이미 봉인이 해제되었습니다</VV_FailReason_RuinPuzzleSolved>
 <VV_FailReason_CoreAlreadyDecoded>이미 회로를 해독했습니다</VV_FailReason_CoreAlreadyDecoded>
-<VV_Ritual_EchoHint>이 의식을 마치면 숨겨진 마나 잔향에 한 걸음 더 가까워집니다 ({0} / {1}).</VV_Ritual_EchoHint>
-<VV_Ritual_EchoProbeWarning>경고: 지금 마나 파동을 방출하면 잔향의 위치를 단번에 알아낼 수 있지만, 강한 파동에 이끌린 거대 말벌 무리가 반드시 몰려옵니다.</VV_Ritual_EchoProbeWarning>
-<VV_Ritual_EchoProbePeaceful>마나 파동 방출 의식을 치르면 잔향의 위치를 단번에 알아낼 수 있습니다.</VV_Ritual_EchoProbePeaceful>
-<VV_Ritual_EchoRequiemExcluded>진혼 의식은 파동을 가라앉히는 의식이라 숨겨진 마나 잔향이 되돌아오지 않습니다.</VV_Ritual_EchoRequiemExcluded>
+<VV_Ritual_EchoHint>이 의식을 마치면 숨겨진 마나 잔향에 한 걸음 더 가까워집니다.</VV_Ritual_EchoHint>
+<VV_Ritual_EchoProbeWarning>경고: 마나 파동을 방출하면 쉽게 위치를 알 수 있지만, 다른 이들 또한 파동에 반응할 수 있습니다.</VV_Ritual_EchoProbeWarning>
+<VV_Ritual_EchoProbePeaceful>마나 파동을 방출하면 쉽게 위치를 알 수 있습니다.</VV_Ritual_EchoProbePeaceful>
 </LanguageData>

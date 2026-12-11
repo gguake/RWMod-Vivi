@@ -215,8 +215,7 @@ namespace VVRace
         {
             var sb = new StringBuilder();
             var ruins = ending.Ruins;
-            AppendLine(sb, ruins.EchoSteps >= ViviAncientRuins.RequiredEchoSteps, LocalizeString_Etc.VV_Quest_EndingStepEchoRitual
-                .Translate(ruins.EchoSteps, ViviAncientRuins.RequiredEchoSteps).Resolve());
+            AppendLine(sb, ruins.EchoSteps >= ViviAncientRuins.RequiredEchoSteps, LocalizeString_Etc.VV_Quest_EndingStepEchoRitual.Translate().Resolve());
             AppendLine(sb, ruins.ReadingBonusGranted, LocalizeString_Etc.VV_Quest_EndingStepEchoReading.Translate().Resolve());
             return sb.ToString();
         }
