@@ -22,7 +22,11 @@ namespace VVRace
             }
 
             everflower.Notify_RitualComplete(quality);
-            ViviEndingQuest.Current?.Notify_EverflowerRitualCompleted(everflower, jobRitual.PawnWithRole("resonator"));
+
+            if (everflower.Spawned)
+            {
+                ViviEndingQuest.Current?.Notify_EverflowerRitualCompleted(everflower, jobRitual.PawnWithRole("resonator"));
+            }
         }
 
         public static void Release(ArcanePlant_Everflower everflower)

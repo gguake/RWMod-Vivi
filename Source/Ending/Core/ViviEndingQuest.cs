@@ -417,7 +417,26 @@ namespace VVRace
 
         private bool AwaitingFullBloom(ArcanePlant_Everflower flower) =>
             Stage == ViviEndingStage.AltarUnlocked && flower?.Spawned == true && flower.EverflowerComp.IsEnshrined
-            && flower.AttunementLevel == Building_EverflowerAltar.RequiredAttunementLevel;
+            && flower.AttunementLevel == Building_EverflowerAltar.RequiredAttunementLevel
+            && !IsGrandAttunementRunningOn(flower);
+
+        public static bool IsGrandAttunementRunningOn(ArcanePlant_Everflower flower)
+        {
+            if (flower == null || !flower.Spawned || flower.Map?.lordManager == null) { return false; }
+
+            var lords = flower.Map.lordManager.lords;
+            for (int i = 0; i < lords.Count; ++i)
+            {
+                if (lords[i]?.LordJob is LordJob_Ritual ritual
+                    && ritual.Ritual?.def == VVPreceptDefOf.VV_GrandAttunement
+                    && ritual.selectedTarget.Thing == flower)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         public void Notify_EverflowerEnshrined(ArcanePlant_Everflower flower)
         {

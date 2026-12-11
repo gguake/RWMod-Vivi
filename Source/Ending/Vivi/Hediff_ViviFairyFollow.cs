@@ -40,7 +40,7 @@ namespace VVRace
                 if (!IsPenaltyFree) { return extra; }
 
                 var note = LocalizeString_Etc.VV_Hediff_FairyBondShared.Translate().Resolve();
-                return extra.NullOrEmpty() ? note : extra + "\n" + note;
+                return EndingVfxUtility.AppendTipLine(extra?.TrimEnd('\r', '\n'), note);
             }
         }
 

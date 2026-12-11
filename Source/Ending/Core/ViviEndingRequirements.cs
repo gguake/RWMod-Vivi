@@ -214,9 +214,8 @@ namespace VVRace
         public static string ResonanceStepsText(ViviEndingQuest ending)
         {
             var sb = new StringBuilder();
-            var ruins = ending.Ruins;
-            AppendLine(sb, ruins.EchoSteps >= ViviAncientRuins.RequiredEchoSteps, LocalizeString_Etc.VV_Quest_EndingStepEchoRitual.Translate().Resolve());
-            AppendLine(sb, ruins.ReadingBonusGranted, LocalizeString_Etc.VV_Quest_EndingStepEchoReading.Translate().Resolve());
+            AppendPlainLine(sb, LocalizeString_Etc.VV_Quest_EndingStepEchoRitual.Translate().Resolve());
+            AppendPlainLine(sb, LocalizeString_Etc.VV_Quest_EndingStepEchoReading.Translate().Resolve());
             return sb.ToString();
         }
 
@@ -251,6 +250,13 @@ namespace VVRace
             AppendLine(sb, progress.attendeeCount >= need, LocalizeString_Etc.VV_Quest_EndingStepAttendees.Translate(progress.attendeeCount, need).Resolve());
             sb.Append("\n\n").Append(LocalizeString_Etc.VV_Quest_EndingStageAltarWarning.Translate().Resolve());
             return sb.ToString();
+        }
+
+        private static void AppendPlainLine(StringBuilder sb, string text)
+        {
+            sb.AppendLine();
+            sb.Append("  - ");
+            sb.Append(text);
         }
 
         private static void AppendLine(StringBuilder sb, bool met, string text)

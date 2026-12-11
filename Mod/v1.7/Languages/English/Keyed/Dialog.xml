@@ -13,7 +13,7 @@
 <!-- Ending -->
 <VV_Comms_FederationHostile>hostile to the vivi federation</VV_Comms_FederationHostile>
 <VV_Comms_TraditionInquiry>Ask about the fairy tale books</VV_Comms_TraditionInquiry>
-<VV_Comms_TraditionInquiryResult>{LEADER} explains that the federation has long kept three customs—sharing seeds with new nests, sending fairy tale books as attunement deepens, and lending wings whenever a great flower cries out—though their original meaning has been lost.\n\nHowever, {LEADER} adds that there is an old saying to fall quiet and listen after finishing the last volume, and an old log from a northern nest mentions the same faint beat returning from afar after a great wave of mana died down.</VV_Comms_TraditionInquiryResult>
+<VV_Comms_TraditionInquiryResult>{LEADER} explains that the federation has long kept three customs—sharing seeds with new nests, sending fairy tale books as attunement deepens, and having every nest lend its wings whenever a great flower cries out—though even the federation no longer knows why they began.\n\nStill, {LEADER} adds that an old saying tells one to fall quiet and listen for a while after finishing the last volume, and an old log from a northern nest mentions the same faint beat returning from afar after a great wave of mana died down.</VV_Comms_TraditionInquiryResult>
 <VV_Comms_TaleRepurchase>Request an old fairy tale book again</VV_Comms_TaleRepurchase>
 <VV_Comms_TaleRepurchaseIntro>{LEADER} asks which fairy tale book you would like sent again, noting that an additional copy comes at a cost.</VV_Comms_TaleRepurchaseIntro>
 <VV_Comms_TaleRepurchaseOption>{0} ({1} silver)</VV_Comms_TaleRepurchaseOption>

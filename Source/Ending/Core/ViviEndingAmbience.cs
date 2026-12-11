@@ -69,14 +69,15 @@ namespace VVRace
 
             var map = Find.CurrentMap;
             var flower = Building_EverflowerAltar.FindOnMap(map)?.EnshrinedEverflower;
-            if (flower == null || !flower.Spawned || flower.AttunementLevel != Building_EverflowerAltar.RequiredAttunementLevel)
+            if (flower == null || !flower.Spawned || flower.AttunementLevel != Building_EverflowerAltar.RequiredAttunementLevel
+                || ViviEndingQuest.IsGrandAttunementRunningOn(flower))
             {
                 _nextEnshrinedPulseTick = now + 90;
                 return;
             }
 
             var bud = flower.DrawPos + flower.EverflowerComp.RitualEffecterOffset;
-            if (!bud.ShouldSpawnMotesAt(map))
+            if (Find.CameraDriver == null || !bud.ShouldSpawnMotesAt(map, drawOffscreen: false))
             {
                 _nextEnshrinedPulseTick = now + 90;
                 return;

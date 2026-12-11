@@ -13,7 +13,7 @@
 <!-- Ending -->
 <VV_Comms_FederationHostile>비비 연방과 적대 관계입니다</VV_Comms_FederationHostile>
 <VV_Comms_TraditionInquiry>동화책에 대해 묻기</VV_Comms_TraditionInquiry>
-<VV_Comms_TraditionInquiryResult>{LEADER}(은)는 새 둥지에 씨앗을 나누어 주고, 조율이 깊어질 때마다 동화책을 보내며, 큰 꽃이 울면 모든 둥지가 날개를 보태는 세 가지 관례가 오래전부터 전해져 왔지만 본래 까닭은 알지 못한다고 합니다.\n\n다만 마지막 권을 다 읽고 나면 한동안 말을 아끼고 귀를 기울이라는 옛이야기가 있으며, 오래된 북쪽 둥지의 일지에도 큰 마나 파동이 잦아든 뒤 멀리서 같은 박자가 희미하게 되돌아왔다는 기록이 남아 있다고 덧붙입니다.</VV_Comms_TraditionInquiryResult>
+<VV_Comms_TraditionInquiryResult>{LEADER}(은)는 새 둥지에 씨앗을 나누어 주고, 조율이 깊어질 때마다 동화책을 보내며, 큰 꽃이 울면 모든 둥지가 날개를 보태는 세 가지 관례가 오래전부터 전해져 왔다고 합니다. 다만 그 본래 까닭은 연방에서도 알지 못한다고 합니다.\n\n그래도 마지막 권을 다 읽고 나면 한동안 말을 아끼고 귀를 기울이라는 옛말이 전해지며, 오래된 북쪽 둥지의 일지에도 큰 마나 파동이 잦아든 뒤 멀리서 같은 박자가 희미하게 되돌아왔다는 기록이 남아 있다고 덧붙입니다.</VV_Comms_TraditionInquiryResult>
 <VV_Comms_TaleRepurchase>옛 동화책 다시 받기</VV_Comms_TaleRepurchase>
 <VV_Comms_TaleRepurchaseIntro>{LEADER}(이)가 다시 받을 동화책의 종류를 물어봅니다. 단, 추가 지급에는 비용이 필요하다고 합니다.</VV_Comms_TaleRepurchaseIntro>
 <VV_Comms_TaleRepurchaseOption>{0} (은 {1})</VV_Comms_TaleRepurchaseOption>

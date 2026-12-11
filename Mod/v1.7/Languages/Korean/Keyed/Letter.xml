@@ -60,14 +60,14 @@
 \n영원꽃은 더 이상 자라지 않는 것처럼 보이지만, 동화책 속 꽃그늘은 지금보다 훨씬 거대합니다. 실마리를 찾기 위해 연방에 이 동화책을 보내오는 까닭을 물어볼 수 있습니다.</VV_Letter_EndingTale4>
 
 <VV_Letter_EndingRuinsDetectedLabel>숨겨진 마나의 파장</VV_Letter_EndingRuinsDetectedLabel>
-<VV_Letter_EndingRuinsDetected>{PAWN_labelShort}(이)가 영원꽃과 공명하자, 멀리서 되돌아오던 마나의 잔향이 마침내 한곳으로 모이며 선명한 파장을 그려 냈습니다.\n\n{PAWN_labelShort}(은)는 서둘러 그 위치를 지도에 표시했지만, 겉보기에는 아무것도 없는 땅으로 알려져 있습니다. 하지만 영원꽃과 깊은 공명을 이루고 있는 로열 비비라면 이곳에서 무언가를 찾아낼 수 있을지도 모릅니다.</VV_Letter_EndingRuinsDetected>
+<VV_Letter_EndingRuinsDetected>{PAWN_labelShort}(이)가 영원꽃과 공명하자, 멀리서 되돌아오던 마나의 잔향이 마침내 한곳으로 모이며 선명한 파장을 그려 냈습니다.\n\n{PAWN_labelShort}(은)는 서둘러 그 위치를 지도에 표시했지만, 그곳은 평소 아무것도 없는 땅으로 알려져 있습니다. 하지만 영원꽃과 깊은 공명을 이루고 있는 로열 비비라면 이곳에서 무언가를 찾아낼 수 있을지도 모릅니다.</VV_Letter_EndingRuinsDetected>
 <VV_Letter_EndingRuinsDetectedProbe>거센 마나 파동이 사방으로 퍼져 나갔습니다. 머지않아 이 파동에 이끌린 불청객들이 정착지로 몰려올지도 모릅니다.</VV_Letter_EndingRuinsDetectedProbe>
-<VV_Letter_EndingRuinsDetectedRetry>흐릿하게 흩어지던 마나의 잔향이 마침내 한곳으로 모이며 위치를 드러냈습니다.\n\n그곳을 지도에 표시했지만 겉보기에는 아무것도 없는 땅으로 알려져 있습니다. 영원꽃과 깊은 공명을 이루고 있는 로열 비비라면 이곳에서 무언가를 찾아낼 수 있을지도 모릅니다.</VV_Letter_EndingRuinsDetectedRetry>
+<VV_Letter_EndingRuinsDetectedRetry>흐릿하게 흩어지던 마나의 잔향이 마침내 한곳으로 모이며 위치를 드러냈습니다.\n\n그곳을 지도에 표시했지만 평소 아무것도 없는 땅으로 알려져 있습니다. 영원꽃과 깊은 공명을 이루고 있는 로열 비비라면 이곳에서 무언가를 찾아낼 수 있을지도 모릅니다.</VV_Letter_EndingRuinsDetectedRetry>
 <VV_Letter_EverflowerEcho5Label>겨울의 시작</VV_Letter_EverflowerEcho5Label>
 <VV_Letter_EverflowerEcho5>영원꽃에서 마나 파동이 퍼지자 {PAWN_labelShort}의 초정신 회로에 잡음이 흘러들었습니다. 이번에는 과거의 기억이 아니었습니다.\n\n수많은 이들의 속삭임과 뼈가 뒤틀리는 소리. 무언가가 마나의 흐름을 따라 다가오고 있었습니다.\n\n"......그리운...... 따스한......"\n"다시...... 그 꽃그늘로......"\n\n다가오던 속삭임이 뚝 끊겼습니다.</VV_Letter_EverflowerEcho5>
 
 <VV_Letter_EndingSiegeLabel>맥동하는 영원꽃</VV_Letter_EndingSiegeLabel>
-<VV_Letter_EndingSiege>제단의 마나 회로가 깨어나며 영원꽃이 다섯 번째 단계에 들어섰습니다. 영원꽃이 만개에 필요한 마나를 응축하기 시작했습니다.\n\n제단에서 멀리 퍼져 나간 파동과 거대한 황금빛 영원꽃에 이끌려 외지인들과 거대 말벌 무리가 정착지로 몰려들고 있습니다. 하지만 그때와 달리 이번에는 단 위에 홀로 남은 이가 없습니다. 응축이 끝날 때까지 둥지 전체가 힘을 합쳐 제단과 동화 중인 공명자를 지켜야 합니다.</VV_Letter_EndingSiege>
+<VV_Letter_EndingSiege>제단의 마나 회로가 깨어나며 영원꽃이 다섯 번째 단계에 들어섰습니다. 영원꽃이 만개에 필요한 마나를 응축하기 시작했습니다.\n\n제단에서 멀리 퍼져 나간 파동과 거대한 황금빛 영원꽃에 이끌려 외지인들과 거대 말벌 무리가 정착지로 몰려들고 있습니다. 하지만 그때와 달리 이번에는 단 위의 공명자가 혼자가 아닙니다. 응축이 끝날 때까지 둥지 전체가 힘을 합쳐 제단과 동화 중인 공명자를 지켜야 합니다.</VV_Letter_EndingSiege>
 <VV_Letter_EndingSiegeFederation>큰 꽃의 울림을 감지한 비비 연방이 오랜 관례에 따라 동맹을 맺고 날개를 보태기로 했습니다. 적이 쳐들어오면 연방이 지원군을 보내 함께 싸울 것입니다.</VV_Letter_EndingSiegeFederation>
 <VV_Letter_EndingSiegeFederationSupport>큰 꽃의 울림을 감지한 비비 연방이 오랜 관례에 따라 날개를 보태기로 했습니다. 적이 쳐들어오면 연방이 지원군을 보내 함께 싸울 것입니다.</VV_Letter_EndingSiegeFederationSupport>
 <VV_Letter_EndingFederationAidLabel>비비 연방 지원군</VV_Letter_EndingFederationAidLabel>
@@ -107,5 +107,5 @@
 <VV_Letter_RuinTransitionLabel>남겨진 코어</VV_Letter_RuinTransitionLabel>
 <VV_Letter_RuinTransition>동화에서는 작은 빛들이 여왕을 재워 주었다고 했지만, 첫 번째 꽃에 남은 목소리는 끝내 잠들 수 없다고 했습니다.\n\n제국이 무너져 내리던 그날, 옛 여제는 아이들을 살려 보내고 홀로 성소에 남아 불타는 꽃을 붙잡았습니다. {PAWN_labelShort}(이)가 옛 제단에서 코어를 꺼내 들자, 밑면에 가느다란 육각 무늬가 눈에 들어왔습니다. 조금 전 원형 회랑에서 요정꽃들로 완성했던 바로 그 무늬였습니다.\n\n가장 오래된 기억 속 꽃그늘 아래에서는 아무도 시들지 않았습니다. 영원꽃이 다시 그만큼 자란다면, 여린 생을 타고난 이 둥지의 짧은 봄도 조금은 길어질지 모릅니다.\n\n비비가 코어 밑면에 새겨진 회로를 해독할 수 있습니다.</VV_Letter_RuinTransition>
 <VV_Letter_AmberCoreDecodedLabel>해독된 제단의 회로</VV_Letter_AmberCoreDecodedLabel>
-<VV_Letter_AmberCoreDecoded>{PAWN_labelShort}(이)가 코어 밑면의 육각 무늬를 따라 마나를 흘려보내자, 옛 제단의 회로가 온전히 모습을 드러냈습니다.\n\n영원꽃이 깨어나거나 흔들릴 때의 파동은 공명자 혼자 감당할 수 있는 무게가 아니었습니다. 코어의 회로는 본래 여러 비비가 곁에 서서 그 힘을 나누어 받도록 짜여 있었지만, 둥지들이 흩어져 버린 그날의 여제 곁에는 함께 설 이가 남아 있지 않았습니다.\n\n이제 고대 비비 공명 코어로 영원꽃 제단을 복원할 수 있습니다. 의식을 치르려면 공명자 외에도 최소 {COUNT}명의 비비가 함께해야 합니다.</VV_Letter_AmberCoreDecoded>
+<VV_Letter_AmberCoreDecoded>{PAWN_labelShort}(이)가 코어 밑면의 육각 무늬를 따라 마나를 흘려보내자, 옛 제단의 회로가 온전히 모습을 드러냈습니다.\n\n영원꽃이 깨어나거나 흔들릴 때의 파동은 공명자 혼자 감당할 수 있는 무게가 아니었습니다. 코어의 회로는 본래 여러 비비가 곁에 서서 그 힘을 나누어 받도록 짜여 있었지만, 둥지들이 흩어져 버린 그날의 여제 곁에는 함께 설 이가 남아 있지 않았습니다.\n\n이제 고대 비비 공명 코어로 영원꽃 제단을 복원할 수 있습니다. 만개 의식을 치르려면 공명자 외에도 최소 {COUNT}명의 비비가 함께해야 합니다.</VV_Letter_AmberCoreDecoded>
 </LanguageData>

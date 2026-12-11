@@ -5,7 +5,7 @@ using Verse;
 
 namespace VVRace
 {
-    // 비비 연방 통신 선택지: 동화책·영원꽃 관례 문의, 동화책 재구매, 대체 호박 코어 복구.
+    // 비비 연방 통신 선택지: 동화책·영원꽃 관례 문의, 동화책 재구매, 분실한 공명 코어 복구.
     public static class ViviEndingCommsOptions
     {
         public static IEnumerable<DiaOption> Make(Pawn negotiator, Faction faction)

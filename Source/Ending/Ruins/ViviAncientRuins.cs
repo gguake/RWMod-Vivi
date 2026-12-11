@@ -157,10 +157,10 @@ namespace VVRace
         public bool CanFlowerAdvanceEcho(ArcanePlant_Everflower flower) => CanAdvanceEcho(flower);
 
         private bool CanAdvanceEcho(ArcanePlant_Everflower flower) =>
-            IsResonating && flower != null && !flower.Destroyed && flower.Faction == Faction.OfPlayer
-            && flower.AttunementLevel >= RequiredAttunementLevel;
+            IsResonating && !_revealPending && flower != null && flower.Spawned && !flower.Destroyed
+            && flower.Faction == Faction.OfPlayer && flower.AttunementLevel >= RequiredAttunementLevel;
 
-        public bool IsProbeArmed(ArcanePlant_Everflower flower) => CanAdvanceEcho(flower) && !_revealPending;
+        public bool IsProbeArmed(ArcanePlant_Everflower flower) => CanAdvanceEcho(flower);
 
         public bool NotifyEligibleRitual(ArcanePlant_Everflower flower, Pawn resonator)
         {
@@ -491,18 +491,19 @@ namespace VVRace
                 _ending.Quest);
 
             var targetMap = flower?.MapHeld ?? Site?.Map ?? pawn?.MapHeld;
-            PlayEchoVfx(index, pawn, targetMap, hasBondPenalty);
             OnZoneUnlocked(targetMap, index);
+            PlayEchoVfx(index, pawn, targetMap, hasBondPenalty);
         }
 
         private static void PlayEchoVfx(int index, Pawn pawn, Map map, bool hasBondPenalty)
         {
-            if (map == null || pawn == null || !pawn.Spawned || pawn.Map != map) { return; }
+            if ((index != 1 || !hasBondPenalty) && index != 3) { return; }
+            if (map == null || pawn == null || !pawn.Spawned || pawn.Map != map || Find.CameraDriver == null) { return; }
 
             var center = pawn.DrawPos + new Vector3(0f, 0f, 0.35f);
-            if (!center.ShouldSpawnMotesAt(map)) { return; }
+            if (!center.ShouldSpawnMotesAt(map, drawOffscreen: false)) { return; }
 
-            if (index == 1 && hasBondPenalty && VVFleckDefOf.VV_Fleck_ApocryphaDarkWisp != null)
+            if (index == 1 && VVFleckDefOf.VV_Fleck_ApocryphaDarkWisp != null)
             {
                 for (int i = 0; i < 5; ++i)
                 {
@@ -519,7 +520,7 @@ namespace VVRace
                     var angle = (Mathf.PI * 2f * i / 12f) + Rand.Range(-0.2f, 0.2f);
                     var dist = Rand.Range(2.4f, 4.4f);
                     var start = center + new Vector3(Mathf.Cos(angle) * dist, 0f, Mathf.Sin(angle) * dist);
-                    ManifestationRenderer.ThrowConverging(map, VVFleckDefOf.VV_Fleck_AssimilationMote, start, center, Rand.Range(0.85f, 1.15f), Rand.Range(0.4f, 0.7f), null, alignToVelocity: false);
+                    ManifestationRenderer.ThrowConverging(map, VVFleckDefOf.VV_Fleck_AssimilationMote, start, center, Rand.Range(1.1f, 1.2f), Rand.Range(0.4f, 0.7f), null, alignToVelocity: false);
                 }
             }
         }
