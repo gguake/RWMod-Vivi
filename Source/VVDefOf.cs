@@ -540,6 +540,7 @@ namespace VVRace
     public static class VVSoundDefOf
     {
         public static SoundDef VV_EverflowerRitualCast;
+        public static SoundDef VV_EverflowerRitualComplete;
         public static SoundDef VV_Fairyfication;
         public static SoundDef VV_FairyMaterialize;
         public static SoundDef VV_FairyDematerialize;

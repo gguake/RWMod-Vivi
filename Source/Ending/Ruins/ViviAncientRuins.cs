@@ -2,7 +2,9 @@
 using RimWorld.Planet;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace VVRace
 {
@@ -466,10 +468,11 @@ namespace VVRace
             if (index != _investigated + 1 || index < 1 || index > EchoCount) { return; }
 
             _investigated = index;
+            var hasBondPenalty = index == 1 && Hediff_ViviFairyFollow.HasActivePenalty(pawn);
             TaggedString body;
             if (index == 1)
             {
-                var bondLine = Hediff_ViviFairyFollow.HasActivePenalty(pawn)
+                var bondLine = hasBondPenalty
                     ? ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_RuinEcho1BondLine, pawn).Resolve()
                     : string.Empty;
                 body = ViviEndingUtility.TranslateWithResonator(EchoTextKeys[0], pawn, bondLine.Named("BONDLINE"));
@@ -488,7 +491,37 @@ namespace VVRace
                 _ending.Quest);
 
             var targetMap = flower?.MapHeld ?? Site?.Map ?? pawn?.MapHeld;
+            PlayEchoVfx(index, pawn, targetMap, hasBondPenalty);
             OnZoneUnlocked(targetMap, index);
+        }
+
+        private static void PlayEchoVfx(int index, Pawn pawn, Map map, bool hasBondPenalty)
+        {
+            if (map == null || pawn == null || !pawn.Spawned || pawn.Map != map) { return; }
+
+            var center = pawn.DrawPos + new Vector3(0f, 0f, 0.35f);
+            if (!center.ShouldSpawnMotesAt(map)) { return; }
+
+            if (index == 1 && hasBondPenalty && VVFleckDefOf.VV_Fleck_ApocryphaDarkWisp != null)
+            {
+                for (int i = 0; i < 5; ++i)
+                {
+                    var angle = Rand.Range(0f, Mathf.PI * 2f);
+                    var dist = Rand.Range(1.5f, 2.6f);
+                    var start = center + new Vector3(Mathf.Cos(angle) * dist, 0f, Mathf.Sin(angle) * dist);
+                    ManifestationRenderer.ThrowConverging(map, VVFleckDefOf.VV_Fleck_ApocryphaDarkWisp, start, center, 0.9f, Rand.Range(0.45f, 0.75f), null, alignToVelocity: true);
+                }
+            }
+            else if (index == 3 && VVFleckDefOf.VV_Fleck_AssimilationMote != null)
+            {
+                for (int i = 0; i < 12; ++i)
+                {
+                    var angle = (Mathf.PI * 2f * i / 12f) + Rand.Range(-0.2f, 0.2f);
+                    var dist = Rand.Range(2.4f, 4.4f);
+                    var start = center + new Vector3(Mathf.Cos(angle) * dist, 0f, Mathf.Sin(angle) * dist);
+                    ManifestationRenderer.ThrowConverging(map, VVFleckDefOf.VV_Fleck_AssimilationMote, start, center, Rand.Range(0.85f, 1.15f), Rand.Range(0.4f, 0.7f), null, alignToVelocity: false);
+                }
+            }
         }
 
         public void Notify_HexagonSolved()
@@ -581,6 +614,15 @@ namespace VVRace
         {
             if (!CanDecodeCore(pawn).Accepted) { return false; }
             _coreDecoded = true;
+
+            var map = core?.MapHeld ?? pawn?.MapHeld;
+            var cell = core != null && core.PositionHeld.IsValid ? core.PositionHeld : (pawn?.PositionHeld ?? IntVec3.Invalid);
+            if (map != null && cell.IsValid && cell.InBounds(map))
+            {
+                VVEffecterDefOf.VV_Effecter_AssimilationAbsorb?.Spawn(cell, map).Cleanup();
+                VVSoundDefOf.VV_EverflowerRitualComplete?.PlayOneShot(new TargetInfo(cell, map));
+            }
+
             Find.LetterStack.ReceiveLetter(LocalizeString_Letter.VV_Letter_AmberCoreDecodedLabel.Translate(),
                 ViviEndingUtility.TranslateWithResonator(LocalizeString_Letter.VV_Letter_AmberCoreDecoded, pawn,
                     RitualOutcomeEffectWorker_GrandAttunement.MinViviParticipants.Named("COUNT")),

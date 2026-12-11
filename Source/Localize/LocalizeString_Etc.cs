@@ -187,5 +187,6 @@
         public const string VV_Ritual_EchoHint = nameof(VV_Ritual_EchoHint);
         public const string VV_Ritual_EchoProbeWarning = nameof(VV_Ritual_EchoProbeWarning);
         public const string VV_Ritual_EchoProbePeaceful = nameof(VV_Ritual_EchoProbePeaceful);
+        public const string VV_Hediff_FairyBondShared = nameof(VV_Hediff_FairyBondShared);
     }
 }

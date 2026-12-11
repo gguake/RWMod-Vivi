@@ -32,6 +32,18 @@ namespace VVRace
             }
         }
 
+        public override string TipStringExtra
+        {
+            get
+            {
+                var extra = base.TipStringExtra;
+                if (!IsPenaltyFree) { return extra; }
+
+                var note = LocalizeString_Etc.VV_Hediff_FairyBondShared.Translate().Resolve();
+                return extra.NullOrEmpty() ? note : extra + "\n" + note;
+            }
+        }
+
         public static bool HasActivePenalty(Pawn pawn)
         {
             var bond = pawn?.health?.hediffSet?.GetFirstHediffOfDef(VVHediffDefOf.VV_ViviFairyFollow);

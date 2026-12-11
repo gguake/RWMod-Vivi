@@ -57,6 +57,15 @@ namespace VVRace
 
             compEverflower.SetAttunementLevel(GrandAttunementLevel, sendLetter: false);
 
+            var pawns = map?.mapPawns?.FreeColonistsSpawned;
+            if (pawns != null)
+            {
+                for (int i = 0; i < pawns.Count; ++i)
+                {
+                    EverflowerBlessingUtility.RefreshFor(pawns[i]);
+                }
+            }
+
             def.effecter?.Spawn(everflower, map, compEverflower.RitualEffecterOffset).Cleanup();
 
             everflower.Notify_RitualComplete(quality);
