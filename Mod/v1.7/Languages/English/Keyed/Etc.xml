@@ -125,9 +125,9 @@
 <VV_Quest_EndingStageResonanceProbe>Unleashing a manawave makes it easy to locate the source, though others may react to the wave as well.</VV_Quest_EndingStageResonanceProbe>
 <VV_Quest_EndingStageResonancePending>The echo's source is still too faint to pinpoint.</VV_Quest_EndingStageResonancePending>
 <VV_Quest_EndingStageRuins>Travel to the location believed to hold the ancient ruins. If a royal vivi resonating with an everflower of attunement level {0} or higher visits the site, they may be able to discover something.\n\n???: {1} / {2}</VV_Quest_EndingStageRuins>
-<VV_Quest_EndingStageRuinsExtract>Extract the vivi archotech core from the central altar.</VV_Quest_EndingStageRuinsExtract>
-<VV_Quest_EndingStageRuinsDecode>Decode the circuit on the vivi archotech core recovered from the ruins.</VV_Quest_EndingStageRuinsDecode>
-<VV_Quest_EndingStageAltar>Build an everflower altar with the decoded vivi archotech core, enshrine an everflower of attunement level {0} or higher, and perform the full bloom ritual.</VV_Quest_EndingStageAltar>
+<VV_Quest_EndingStageRuinsExtract>Extract the ancient vivi resonance core from the central altar.</VV_Quest_EndingStageRuinsExtract>
+<VV_Quest_EndingStageRuinsDecode>Decode the circuit on the ancient vivi resonance core recovered from the ruins.</VV_Quest_EndingStageRuinsDecode>
+<VV_Quest_EndingStageAltar>Build an everflower altar with the decoded ancient vivi resonance core, enshrine an everflower of attunement level {0} or higher, and perform the full bloom ritual.</VV_Quest_EndingStageAltar>
 <VV_Quest_EndingStageAltarCoreLost>If you have lost both the core and the altar, you can contact the vivi federation via comms console to request recovery of the lost core.</VV_Quest_EndingStageAltarCoreLost>
 <VV_Quest_EndingStageBloom>The everflower is condensing mana to come into full bloom.\n\nDefend the altar until condensation is complete, then perform the coronation. If the altar or everflower is lost, the full bloom ritual is interrupted.</VV_Quest_EndingStageBloom>
 <VV_Quest_EndingStageCalm>Blocked by a strange psychic wave, the everflower's bloom condensation has halted. Something is approaching along the flow of mana.</VV_Quest_EndingStageCalm>
